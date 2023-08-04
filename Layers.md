@@ -15,3 +15,17 @@ Their variables can be accessed as a list:
 >>> layer.variables
 [np.array(shape=(20, 10), dtype=float64), np.array(shape=(10,), dtype=float64)]
 ```
+
+## Activation
+
+## Dense
+
+## Conv2D
+
+## MaxPooling2D
+
+## AveragePooling2D
+
+## Flatten
+
+## Dropout
