@@ -59,7 +59,7 @@ If the input to the layer has a rank greater than 2, then `Dense` computes the d
 
 ### Example
 ```py
->>> layer = pyai.nn.layers.Dense(4, 'relu')
+>>> layer = pyai.nn.layers.Dense(4, 'relu', 'ones')
 >>> inputs = np.array([[-3.0, 1.0, 2.0], [0.0, 4.0, -1.0]])
 >>> outputs = layer(inputs)
 >>> # The layer takes an input of size (2, 3) and produces an 
