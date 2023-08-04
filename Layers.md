@@ -41,13 +41,92 @@ Any arbitrary shape.
 Same shape as input.
 
 ## Dense
+```py
+pyai.nn.layers.Dense(
+    units,
+    activation=None,
+    weight_initialiser='glorot_uniform',
+    bias_initialiser='zeros',
+    weight_regulariser=None
+)
+```
+
+A regular densely-connected neural network layer.
+
+`Dense` implements the operation `output = activation(dot(input, weights) + bias)` where `activation` is the element-wise activation function passed as the `activation` argument, `weights` is a weights matrix created by the layer, and `bias` is a bias vector created by the layer.
+
+If the input to the layer has a rank greater than 2, then `Dense` computes the dot product between the `inputs` and `weights` along the last axis of the `inputs` and axis 0 of the `weights`.
+
+### Example
+```py
+>>> layer = pyai.nn.layers.Dense(4, 'relu')
+>>> inputs = np.array([[-3.0, 1.0, 2.0], [0.0, 4.0, -1.0]])
+>>> outputs = layer(inputs)
+>>> # The layer takes an input of size (2, 3) and produces an 
+>>> # output of shape (2, 4), since the Dense layer has 4 units.
+>>> outputs.shape
+(2, 4)
+```
+
+### Arguments
+- **units**: Positive integer, the amount of units in the output.
+- **activation**: Activation function to use. If 'None' is specified, no activation is applied.
+- **weight_initialiser**: Initialiser for the `weights` matrix.
+- **bias_initialiser**: Initialiser for the `bias` vector.
+- **weight_regulariser**: Regulariser function applied to the `weights` matrix.
+
+### Input shape
+`(batch_size, ..., input_dim)`
+
+### Output shape
+`(batch_size, ..., units)`
 
 ## Conv2D
 
+### Example
+
+### Arguments
+
+### Input shape
+
+### Output shape
+
 ## MaxPooling2D
+
+### Example
+
+### Arguments
+
+### Input shape
+
+### Output shape
 
 ## AveragePooling2D
 
+### Example
+
+### Arguments
+
+### Input shape
+
+### Output shape
+
 ## Flatten
 
+### Example
+
+### Arguments
+
+### Input shape
+
+### Output shape
+
 ## Dropout
+
+### Example
+
+### Arguments
+
+### Input shape
+
+### Output shape
