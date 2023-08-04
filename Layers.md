@@ -13,7 +13,7 @@ outputs = layer(inputs)
 Their variables can be accessed as a list:
 ```py
 >>> layer.variables
-[<array(shape=(20, 10), dtype=float64)>, <np.array(shape=(10,), dtype=float64)>]
+[<array(shape=(20, 10), dtype=float64)>, <array(shape=(10,), dtype=float64)>]
 ```
 
 ## Activation
