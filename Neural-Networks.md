@@ -1,4 +1,4 @@
-## Layers
+## [Layers](https://github.com/benjaminrall/pyai/wiki/Layers)
 * [Activation]
 * [Dense]
 * [Conv2D]
