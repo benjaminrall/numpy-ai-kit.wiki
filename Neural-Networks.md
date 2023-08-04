@@ -1,0 +1,36 @@
+## Layers
+* [Activation]
+* [Dense]
+* [Conv2D]
+* [MaxPooling2D]
+* [AveragePooling2D]
+* [Flatten]
+* [Dropout]
+## Initialisers
+* [Constant]
+* [Random]
+* [Glorot]
+* [He]
+## Regularisers
+* [L1]
+* [L2]
+* [L1L2]
+## Activations
+* [Linear]
+* [Sigmoid]
+* [Tanh]
+* [ReLU]
+* [Softmax]
+## Losses
+* [Mean Squared Error]
+* [Binary Cross-entropy]
+* [Categorical Cross-entropy]
+## Optimisers
+* [SGD]
+* [RMSprop]
+* [Adadelta]
+* [Adagrad]
+* [Adamax]
+* [Adam]
+* [AdamW]
+* [Nadam]
