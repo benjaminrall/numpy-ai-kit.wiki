@@ -1,2 +1,1 @@
-# PyAI
-An Artificial Intelligence library written in pure Python and Numpy
+PyAI is an Artificial Intelligence library built from scratch in pure Python and Numpy.
