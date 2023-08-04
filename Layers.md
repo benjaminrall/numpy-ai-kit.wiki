@@ -6,7 +6,7 @@ import numpy as np
 from pyai.nn.layers import Dense
 
 layer = Dense(10)
-inputs = np.arange(100).reshape((5, 20)
+inputs = np.arange(100).reshape((5, 20))
 outputs = layer(inputs)
 ```
 
