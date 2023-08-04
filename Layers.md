@@ -17,6 +17,28 @@ Their variables can be accessed as a list:
 ```
 
 ## Activation
+```py
+pyai.nn.layers.Activation(activation)
+```
+
+Applies an activation function to a tensor.
+### Example
+```py
+>>> layer = pyai.nn.layers.Activation('relu')
+>>> inputs = np.array([[-3.0, 1.0, 2.0], [0.0, 4.0, -1.0]])
+>>> layer(inputs)
+array([[0., 1., 2.],
+       [0., 4., 0.]])
+```
+
+### Arguments
+- **activation**: An instance of an activation function object, such as pyai.nn.activations.relu, or the string name of an activation function such as 'relu'
+
+### Input shape
+Any arbitrary shape.
+
+### Output shape
+Same shape as input.
 
 ## Dense
 
