@@ -60,9 +60,9 @@ If the input to the layer has a rank greater than 2, then `Dense` computes the d
 ### Example
 ```py
 >>> layer = pyai.nn.layers.Dense(4, 'relu', 'ones')
->>> inputs = np.array([[-3.0, 1.0, 2.0], [0.0, 4.0, -1.0]])
+>>> inputs = np.arange(20).reshape((2, 10))
 >>> outputs = layer(inputs)
->>> # The layer takes an input of size (2, 3) and produces an 
+>>> # The layer takes an input of size (2, 10) and produces an 
 >>> # output of shape (2, 4), since the Dense layer has 4 units.
 >>> outputs.shape
 (2, 4)
