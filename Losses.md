@@ -1,6 +1,6 @@
 Loss functions are used to compute the performance of a neural network for a given set of inputs and expected outputs. They compute the quantity that a network should seek to minimise during training in order to get the best results.
 
-Loss functions are passed as a paramater to the `compile` method in the `Network` class to determine how the network is trained and evaluated.
+Loss functions are passed as a paramater to the `compile` method of the `Network` class to determine how the network is trained and evaluated.
 
 ```py
 network.compile(loss=pyai.nn.losses.CategoricalCrossentropy())
