@@ -1,0 +1,3 @@
+## MeanSquaredError
+## BinaryCrossentropy
+## CategoricalCrossentropy
