@@ -70,7 +70,7 @@ If the input to the layer has a rank greater than 2, then `Dense` computes the d
 
 ### Arguments
 - **units**: Positive integer, the amount of units in the output.
-- **activation**: Activation function to use. If 'None' is specified, no activation is applied.
+- **activation**: Activation function to use. If `None` is specified, no activation is applied.
 - **weight_initialiser**: Initialiser for the `weights` matrix.
 - **bias_initialiser**: Initialiser for the `bias` vector.
 - **weight_regulariser**: Regulariser function applied to the `weights` matrix.
@@ -114,7 +114,7 @@ This layer creates convolutional kernels that are convolved with the layer input
 - **filters**: Positive integer, the amount of output filters in the convolution and therefore the dimensionality of the output space.
 - **kernel_size**: A tuple of 2 integers specifying the height and width of the 2D kernels.
 - **strides**: A tuple of 2 integers specifying the strides of the convolution along the height and width.
-- **activation**: Activation function to use. If 'None' is specified, no activation is applied.
+- **activation**: Activation function to use. If `None` is specified, no activation is applied.
 - **kernel_initialiser**: Initialiser for the `kernels` matrix.
 - **bias_initialiser**: Initialiser for the `bias` vector.
 - **kernel_regulariser**: Regulariser function applied to the `kernels` matrix.
