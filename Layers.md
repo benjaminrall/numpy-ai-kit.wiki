@@ -22,6 +22,7 @@ pyai.nn.layers.Activation(activation)
 ```
 
 Applies an activation function to a tensor.
+
 ### Example
 ```py
 >>> layer = pyai.nn.layers.Activation('relu')
@@ -32,7 +33,7 @@ array([[0., 1., 2.],
 ```
 
 ### Arguments
-- **activation**: An instance of an activation function object, such as `pyai.nn.activations.relu`, or the string name of an activation function such as `'relu'`
+- **activation**: An instance of an activation function object, such as `pyai.nn.activations.relu`, or the string name of an activation function such as `'relu'`.
 
 ### Input
 An N-D tensor with any shape.
