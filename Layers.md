@@ -32,7 +32,7 @@ array([[0., 1., 2.],
 ```
 
 ### Arguments
-- **activation**: An instance of an activation function object, such as pyai.nn.activations.relu, or the string name of an activation function such as 'relu'
+- **activation**: An instance of an activation function object, such as `pyai.nn.activations.relu`, or the string name of an activation function such as `'relu'`
 
 ### Input shape
 Any arbitrary shape.
