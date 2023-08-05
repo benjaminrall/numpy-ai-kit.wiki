@@ -94,7 +94,8 @@ pyai.nn.layers.Conv2D(
 )
 ```
 
-A 2D convolution layer that performs spatial convolution over images.
+A 2D convolution layer that performs spatial convolution over images. It implements the operation
+`output = activation(conv2d(inputs, kernel) + bias)`.
 
 This layer creates convolutional kernels that are convolved with the layer input to produce a tensor of outputs. It also creates a bias vector that is added to the outputs, and if `activation` is not `None`, then an activation function is also applied.
 
