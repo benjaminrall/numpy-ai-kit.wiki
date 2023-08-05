@@ -82,6 +82,17 @@ If the input to the layer has a rank greater than 2, then `Dense` computes the d
 `(batch_size, ..., units)`
 
 ## Conv2D
+```py
+pyai.nn.layers.Conv2D(
+    filters,
+    kernel_size,
+    strides=(1, 1),
+    activation=None,
+    kernel_initialiser='glorot_uniform',
+    bias_initialiser='zeros',
+    kernel_regulariser=None
+)
+```
 
 ### Example
 
