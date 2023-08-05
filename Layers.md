@@ -37,7 +37,7 @@ array([[0., 1., 2.],
 ### Input
 An N-D tensor with any shape.
 
-### Output shape
+### Output
 An N-D tensor with the same shape as the input.
 
 ## Dense
