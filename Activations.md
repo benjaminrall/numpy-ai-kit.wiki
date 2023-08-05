@@ -21,7 +21,7 @@ All built-in activation functions can also be passed using their string identifi
 network = pyai.nn.Network([Dense(32, activation='sigmoid')])
 ```
 
-An activation function instance is callable, taking a numpy array as an input and applying its function to it.
+An activation function instance is callable, taking a numpy array as an input and returning the result of applying its function to it.
 
 ## Linear
 ```py
