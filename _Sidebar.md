@@ -41,3 +41,7 @@
     * [Adam](https://github.com/benjaminrall/pyai/wiki/Optimisers#adam)
     * [AdamW](https://github.com/benjaminrall/pyai/wiki/Optimisers#adamw)
     * [Nadam](https://github.com/benjaminrall/pyai/wiki/Optimisers#nadam)
+* [Supervised Learning](https://github.com/benjaminrall/pyai/wiki/Supervised-Learning)
+* [Reinforcement Learning](https://github.com/benjaminrall/pyai/wiki/Reinforcement-Learning)
+* [Search Algorithms](https://github.com/benjaminrall/pyai/wiki/Search-Algorithms)
+* [Backend](https://github.com/benjaminrall/pyai/wiki/Backend)
