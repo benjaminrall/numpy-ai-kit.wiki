@@ -22,7 +22,7 @@ layer = Dense(
 )
 ```
 
-All regularisers can be called like a function, with a single Numpy array passed as a parameter. The output will be a float representing the regularisation penalty for that given set of inputs.
+All regularisers can be called like a function, with a single Numpy array passed as a parameter. The output will be a float which is the regularisation penalty for that given set of inputs.
 
 ## L1
 ```py
