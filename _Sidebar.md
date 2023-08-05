@@ -8,7 +8,7 @@
     * [AveragePooling2D](https://github.com/benjaminrall/pyai/wiki/Layers#average-pooling-2d)
     * [Flatten](https://github.com/benjaminrall/pyai/wiki/Layers#flatten)
     * [Dropout](https://github.com/benjaminrall/pyai/wiki/Layers#dropout)
-* [Supervised Learning]
-* [Reinforcement Learning]
-* [Search]
-* [Backend]
+* [Supervised Learning](https://github.com/benjaminrall/pyai/wiki/Supervised-Learning)
+* [Reinforcement Learning](https://github.com/benjaminrall/pyai/wiki/Reinforcement-Learning)
+* [Search Algorithms](https://github.com/benjaminrall/pyai/wiki/Search-Algorithms)
+* [Backend](https://github.com/benjaminrall/pyai/wiki/Backend)
