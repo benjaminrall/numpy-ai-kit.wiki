@@ -35,7 +35,7 @@ array([[0., 1., 2.],
 - **activation**: An instance of an activation function object, such as `pyai.nn.activations.relu`, or the string name of an activation function such as `'relu'`
 
 ### Input
-An N-D tensor with any arbitrary shape.
+An N-D tensor with any shape.
 
 ### Output shape
 An N-D tensor with the same shape as the input.
@@ -76,10 +76,10 @@ If the input to the layer has a rank greater than 2, then `Dense` computes the d
 - **weight_regulariser**: Regulariser function applied to the `weights` matrix.
 
 ### Input
-An N-D tensor with shape: `(batch_size, ..., input_dim)`.
+An N-D tensor with shape `(batch_size, ..., input_dim)`.
 
 ### Output
-An N-D tensor with shape: `(batch_size, ..., units)`.
+An N-D tensor with shape `(batch_size, ..., units)`.
 
 ## Conv2D
 ```py
@@ -94,7 +94,7 @@ pyai.nn.layers.Conv2D(
 )
 ```
 
-A 2D convolution layer that performs spatial convolution over images. It implements the operation
+A layer that performs spatial convolution over 2D data. It implements the operation
 `output = activation(conv2d(inputs, kernel) + bias)`.
 
 This layer creates convolutional kernels that are convolved with the layer input to produce a tensor of outputs. It also creates a bias vector that is added to the outputs, and if `activation` is not `None`, then an activation function is also applied.
@@ -112,55 +112,144 @@ This layer creates convolutional kernels that are convolved with the layer input
 
 ### Arguments
 - **filters**: Positive integer, the amount of output filters in the convolution and therefore the dimensionality of the output space.
-- **kernel_size**: A tuple of 2 integers specifying the height and width of the 2D kernels
+- **kernel_size**: A tuple of 2 integers specifying the height and width of the 2D kernels.
 - **strides**: A tuple of 2 integers specifying the strides of the convolution along the height and width.
 - **activation**: Activation function to use. If 'None' is specified, no activation is applied.
 - **kernel_initialiser**: Initialiser for the `kernels` matrix.
 - **bias_initialiser**: Initialiser for the `bias` vector.
-- **kernel_regulariser**: Regulariser functino applied to the `kernels` matrix.
+- **kernel_regulariser**: Regulariser function applied to the `kernels` matrix.
 
 ### Input
-A 4D tensor with shape: `(batch_size, rows, cols, channels)`. If a tensor with shape `(batch_size, rows, cols)` is provided, a `channels` size of 1 is implied.
+A 4D tensor with shape `(batch_size, rows, cols, channels)`. If a tensor with shape `(batch_size, rows, cols)` is provided, a `channels` size of 1 is implied.
 
 ### Output
-A 4D tensor with shape: `(batch_size, new_rows, new_cols, filters)`. The `rows` and `cols` values are changed depending on the `kernel_size` and `strides`.
+A 4D tensor with shape `(batch_size, new_rows, new_cols, filters)`. The `rows` and `cols` values are changed depending on the `kernel_size` and `strides`.
 
 ## MaxPooling2D
+```py
+pyai.nn.layers.MaxPooling2D(
+    pool_size=(2, 2), 
+    strides=None
+)
+```
+
+A layer that performs the max pooling operation for 2D spatial data. It downsamples the input along its height and width by taking the maximum value over an input window (of size defined by `pool_size`) for each channel of the input. The window is shifted by `strides` along each dimension.
 
 ### Example
+```py
+>>> inputs = np.array([[[1.0, 2.0, 3.0],
+...                     [4.0, 5.0, 6.0],
+...                     [7.0, 8.0, 9.0]]])
+>>> layer = pyai.nn.layers.MaxPooling2D(pool_size=(2, 2), strides=(1, 1))
+>>> outputs = layer(inputs)
+>>> outputs.shape
+(1, 2, 2)
+>>> outputs
+array([[[5., 6.],
+        [8., 9.]]])
+```
 
 ### Arguments
+- **pool_size**: A tuple of 2 integers specifying the height and width of the pooling window.
+- **strides**: A tuple of 2 integers specifying the strides of the pooling window along the height and width. If `strides` is `None`, it will default to `pool_size`.
 
 ### Input
+A 4D tensor with shape `(batch_size, rows, cols, channels)` or a 3D tensor with shape `(batch_size, rows, cols)`, where the input is treated as if it has a `channels` size of 1.
 
 ### Output
+A 4D tensor with shape `(batch_size, output_rows, output_cols, channels)` or a 3D tensor with shape `(batch_size, output_rows, output_cols)`, depending on the dimensionality of the input. The number of output rows and columns can be calculated using: `output_shape = (input_shape - pool_size) // strides + 1`.
 
 ## AveragePooling2D
+```py
+pyai.nn.layers.AveragePooling2D(
+    pool_size=(2, 2), 
+    strides=None
+)
+```
+
+A layer that performs the average pooling operation for 2D spatial data. It downsamples the input along its height and width by taking the average value over an input window (of size defined by `pool_size`) for each channel of the input. The window is shifted by `strides` along each dimension.
 
 ### Example
+```py
+>>> inputs = np.array([[[1.0, 2.0, 3.0],
+...                     [4.0, 5.0, 6.0],
+...                     [7.0, 8.0, 9.0]]])
+>>> layer = pyai.nn.layers.AveragePooling2D(pool_size=(2, 2), strides=(1, 1))
+>>> outputs = layer(inputs)
+>>> outputs.shape
+(1, 2, 2)
+>>> outputs
+array([[[3., 4.],
+        [6., 7.]]])
+```
 
 ### Arguments
+- **pool_size**: A tuple of 2 integers specifying the height and width of the pooling window.
+- **strides**: A tuple of 2 integers specifying the strides of the pooling window along the height and width. If `strides` is `None`, it will default to `pool_size`.
 
 ### Input
+A 4D tensor with shape `(batch_size, rows, cols, channels)` or a 3D tensor with shape `(batch_size, rows, cols)`, where the input is treated as if it has a `channels` size of 1.
 
 ### Output
+A 4D tensor with shape `(batch_size, output_rows, output_cols, channels)` or a 3D tensor with shape `(batch_size, output_rows, output_cols)`, depending on the dimensionality of the input. The number of output rows and columns can be calculated using: `output_shape = (input_shape - pool_size) // strides + 1`.
 
 ## Flatten
+```py
+pyai.nn.layers.Flatten()
+```
+
+Flattens the input without affecting the batch size.
 
 ### Example
-
-### Arguments
+```py
+>>> input_shape = (10, 28, 28, 3)
+>>> inputs = np.random.normal(size=input_shape)
+>>> layer = pyai.nn.layers.Flatten()
+>>> outputs = layer(inputs)
+>>> outputs.shape
+(10, 2352)
+```
 
 ### Input
+An N-D tensor with shape `(batch_size, ...)`.
 
 ### Output
+A 2D tensor with shape `(batch_size, flattened_dims)`.
 
 ## Dropout
+```py
+pyai.nn.layers.Dropout(rate)
+```
+
+A layer that applies dropout regularisation to the input. It randomly sets input units to 0 with a frequency of `rate` at each step during training, which helps prevent overfitting. Inputs not set to 0 are scaled up by `1 / (1 - rate)` such that the sum over all inputs is unchanged.
+
+Dropout only applies when the layer is called with `training=True`. This means that no values are dropped during inference.
 
 ### Example
+```py
+>>> np.random.seed(7)
+>>> inputs = np.arange(10).reshape((5, 2))
+>>> inputs
+array([[0, 1],
+       [2, 3],
+       [4, 5],
+       [6, 7],
+       [8, 9]])
+>>> layer = pyai.nn.layers.Dropout(0.2)
+>>> outputs = layer(inputs, training=True)
+>>> outputs
+array([[ 0. ,  1.25],
+       [ 2.5,  3.75],
+       [ 0. ,  6.25],
+       [ 7.5,  8.75],
+       [10. , 11.25]])
+```
 
 ### Arguments
+- **rate**: Float between 0 and 1, the fraction of the input units to drop.
 
 ### Input
+An N-D tensor with any shape.
 
-### Output
+### Output shape
+An N-D tensor with the same shape as the input.
