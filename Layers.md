@@ -34,11 +34,11 @@ array([[0., 1., 2.],
 ### Arguments
 - **activation**: An instance of an activation function object, such as `pyai.nn.activations.relu`, or the string name of an activation function such as `'relu'`
 
-### Input shape
-Any arbitrary shape.
+### Input
+An N-D tensor with any arbitrary shape.
 
 ### Output shape
-Same shape as input.
+An N-D tensor with the same shape as the input.
 
 ## Dense
 ```py
@@ -75,11 +75,11 @@ If the input to the layer has a rank greater than 2, then `Dense` computes the d
 - **bias_initialiser**: Initialiser for the `bias` vector.
 - **weight_regulariser**: Regulariser function applied to the `weights` matrix.
 
-### Input shape
-`(batch_size, ..., input_dim)`
+### Input
+An N-D tensor with shape: `(batch_size, ..., input_dim)`.
 
-### Output shape
-`(batch_size, ..., units)`
+### Output
+An N-D tensor with shape: `(batch_size, ..., units)`.
 
 ## Conv2D
 ```py
@@ -110,10 +110,19 @@ This layer creates convolutional kernels that are convolved with the layer input
 ```
 
 ### Arguments
+- **filters**: Positive integer, the amount of output filters in the convolution and therefore the dimensionality of the output space.
+- **kernel_size**: A tuple of 2 integers specifying the height and width of the 2D kernels
+- **strides**: A tuple of 2 integers specifying the strides of the convolution along the height and width.
+- **activation**: Activation function to use. If 'None' is specified, no activation is applied.
+- **kernel_initialiser**: Initialiser for the `kernels` matrix.
+- **bias_initialiser**: Initialiser for the `bias` vector.
+- **kernel_regulariser**: Regulariser functino applied to the `kernels` matrix.
 
-### Input shape
+### Input
+A 4D tensor with shape: `(batch_size, rows, cols, channels)`. If a tensor with shape `(batch_size, rows, cols)` is provided, a `channels` size of 1 is implied.
 
-### Output shape
+### Output
+A 4D tensor with shape: `(batch_size, new_rows, new_cols, filters)`. The `rows` and `cols` values are changed depending on the `kernel_size` and `strides`.
 
 ## MaxPooling2D
 
@@ -121,9 +130,9 @@ This layer creates convolutional kernels that are convolved with the layer input
 
 ### Arguments
 
-### Input shape
+### Input
 
-### Output shape
+### Output
 
 ## AveragePooling2D
 
@@ -131,9 +140,9 @@ This layer creates convolutional kernels that are convolved with the layer input
 
 ### Arguments
 
-### Input shape
+### Input
 
-### Output shape
+### Output
 
 ## Flatten
 
@@ -141,9 +150,9 @@ This layer creates convolutional kernels that are convolved with the layer input
 
 ### Arguments
 
-### Input shape
+### Input
 
-### Output shape
+### Output
 
 ## Dropout
 
@@ -151,6 +160,6 @@ This layer creates convolutional kernels that are convolved with the layer input
 
 ### Arguments
 
-### Input shape
+### Input
 
-### Output shape
+### Output
