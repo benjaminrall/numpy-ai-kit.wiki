@@ -1,5 +1,7 @@
 * [Introduction](https://github.com/benjaminrall/pyai/wiki/Home)
 * [Neural Networks](https://github.com/benjaminrall/pyai/wiki/Neural-Networks)
+  * [Network](https://github.com/benjaminrall/pyai/wiki/Network)
+    * [`add` method](https://github.com/benjaminrall/pyai/wiki/Network#add-method)
   * [Layers](https://github.com/benjaminrall/pyai/wiki/Layers)
     * [Activation](https://github.com/benjaminrall/pyai/wiki/Layers#activation)
     * [Dense](https://github.com/benjaminrall/pyai/wiki/Layers#dense)
