@@ -10,7 +10,7 @@ from pyai.nn.layers import Conv2D, MaxPooling2D, Flatten, Dropout, Dense
 
 # Sets data parameters
 num_classes = 10
-input_shape = (28, 28)
+input_shape = (28, 28, 1)
 
 # Using Keras to load the MNIST dataset
 from keras.datasets import mnist
