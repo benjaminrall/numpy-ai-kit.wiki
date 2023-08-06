@@ -7,7 +7,7 @@ pyai.backend.ProgressBar(
     newline_close=True,
     estimate_interval=0.01,
     animation_interval=0.1,
-    animation=['-', '\\', '|', '/', '-', '\\', '|', '/']
+    animation=default_animation
 )
 ```
 
