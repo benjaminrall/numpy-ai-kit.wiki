@@ -1,5 +1,5 @@
 ```py
-pyai.nn.Network(layers)
+pyai.nn.Network(layers=[])
 ```
 
 A neural network model consisting of a linear stack of layers through which data is passed. It is the heart of all PyAI neural networks, and can be greatly customised and used for a vast amount of classification tasks.
@@ -57,6 +57,9 @@ network.save('mnist_network.pyai')
 ```
 
 This network achieves ~99% test accuracy on MNIST.
+
+### Arguments
+- **layers**: A list of `Layer` instances. The initial layers added to the network.
 
 ## `add` method
 ```py
