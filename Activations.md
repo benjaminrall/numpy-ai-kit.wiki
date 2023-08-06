@@ -94,12 +94,12 @@ Applies the softmax activation function.
 
 Softmax converts a vector of values to a probability distribution. The elements of the output vector are in range (0, 1) and sum to 1. 
 
-Each vector in a 2+D array is handled independently. The softmax of each vector x is computed as `softmax(x) = exp(x) / reduce_sum(exp(x))`
+Each vector in the input is handled independently. The softmax of each vector x is computed as `softmax(x) = exp(x) / reduce_sum(exp(x))`
 
 ### Example
 ```py
->>> x = np.array([-1, 0, 1])
+>>> x = np.array([[-1, 0, 1]])
 >>> softmax = pyai.nn.activations.Softmax()
 >>> softmax(x)
-array([0.09003057, 0.24472847, 0.66524096])
+array([[0.09003057, 0.24472847, 0.66524096]])
 ```
