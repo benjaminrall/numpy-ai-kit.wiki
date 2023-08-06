@@ -1,4 +1,4 @@
-The PyAI backend API. Contains several helpful utility methods and classes for using PyAI.
+The PyAI backend API. Contains helpful utility methods and classes for using PyAI.
 
 ## [Utilities](https://github.com/benjaminrall/pyai/wiki/Utilities)
 
