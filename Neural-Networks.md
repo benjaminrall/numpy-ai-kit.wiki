@@ -4,7 +4,7 @@ Neural Networks are a powerful machine learning model at the heart of deep learn
 
 ## Network
 
-The `Network` class groups a linear stack of layers into a sequential neural network.
+`Network` represents a neural network model consisting of a linear stack of layers through which data is passed. It is the heart of all PyAI neural networks, and can be greatly customised and used for a vast amount of classification tasks.
 
 ## [Layers](https://github.com/benjaminrall/pyai/wiki/Layers)
 * [Activation](https://github.com/benjaminrall/pyai/wiki/Layers#activation)
