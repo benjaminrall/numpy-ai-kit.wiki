@@ -2,6 +2,7 @@ Neural Networks are a powerful machine learning model at the heart of deep learn
 
 *Some descriptions and examples in this wiki are from the Keras API reference, since it has succinct explanations of functions that are the same in both Keras and PyAI. The full Keras API reference can be found [here](https://keras.io/api/).*
 
+## Models
 * [Network](https://github.com/benjaminrall/pyai/wiki/Network)
 
 ## [Layers](https://github.com/benjaminrall/pyai/wiki/Layers)
