@@ -1,0 +1,1 @@
+The `ProgressBar` class is used to decorate an iterable object with a progress bar that is printed to the console.
