@@ -2,8 +2,26 @@ Neural Networks are a powerful machine learning model at the heart of deep learn
 
 *Some descriptions and examples in this wiki are from the Keras API reference, since it contains succinct explanations of functions that are the same in both Keras and PyAI. The full Keras API reference can be found [here](https://keras.io/api/).*
 
-## Models
-* [Network](https://github.com/benjaminrall/pyai/wiki/Network)
+## [Network](https://github.com/benjaminrall/pyai/wiki/Network)
+* [add method](https://github.com/benjaminrall/pyai/wiki/Network#add-method)
+* [pop method](https://github.com/benjaminrall/pyai/wiki/Network#pop-method)
+* [get_layer method](https://github.com/benjaminrall/pyai/wiki/Network#get_layer-method)
+* [build method](https://github.com/benjaminrall/pyai/wiki/Network#build-method)
+* [compile method](https://github.com/benjaminrall/pyai/wiki/Network#compile-method)
+* [call method](https://github.com/benjaminrall/pyai/wiki/Network#call-method)
+* [fit method](https://github.com/benjaminrall/pyai/wiki/Network#fit-method)
+* [evaluate_loss method](https://github.com/benjaminrall/pyai/wiki/Network#evaluate_loss-method)
+* [evaluate_accuracy method](https://github.com/benjaminrall/pyai/wiki/Network#evaluate_accuracy-method)
+* [evaluate method](https://github.com/benjaminrall/pyai/wiki/Network#evaluate-method)
+* [predict method](https://github.com/benjaminrall/pyai/wiki/Network#predict-method)
+* [penalty method](https://github.com/benjaminrall/pyai/wiki/Network#penalty-method)
+* [summary method](https://github.com/benjaminrall/pyai/wiki/Network#summary-method)
+* [save method](https://github.com/benjaminrall/pyai/wiki/Network#save-method)
+* [load method](https://github.com/benjaminrall/pyai/wiki/Network#load-method)
+* [get_variables method](https://github.com/benjaminrall/pyai/wiki/Network#get_variables-method)
+* [set_variables method](https://github.com/benjaminrall/pyai/wiki/Network#set_variables-method)
+* [save_variables method](https://github.com/benjaminrall/pyai/wiki/Network#save_variables-method)
+* [load_variables method](https://github.com/benjaminrall/pyai/wiki/Network#load_variables-method)
 
 ## [Layers](https://github.com/benjaminrall/pyai/wiki/Layers)
 * [Activation](https://github.com/benjaminrall/pyai/wiki/Layers#activation)
