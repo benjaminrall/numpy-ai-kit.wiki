@@ -8,3 +8,6 @@ The PyAI backend API. Provides many helpful utility methods and classes.
 * [dilate method](https://github.com/benjaminrall/pyai/wiki/Utilities#dilate-method)
 
 ## [Progress Bar](https://github.com/benjaminrall/pyai/wiki/Progress-Bar)
+* [update method](https://github.com/benjaminrall/pyai/wiki/Progress-Bar#update-method)
+* [display method](https://github.com/benjaminrall/pyai/wiki/Progress-Bar#display-method)
+* [close method](https://github.com/benjaminrall/pyai/wiki/Progress-Bar#close-method)
