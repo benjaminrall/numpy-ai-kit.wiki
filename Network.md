@@ -59,7 +59,7 @@ network.save('mnist_network.pyai')
 This network achieves ~99% test accuracy on MNIST.
 
 ### Arguments
-- **layers**: A list of `Layer` instances. The initial layers added to the network.
+- **layers**: List of `Layer` instances. The initial layers added to the network.
 
 ## `add` method
 ```py
@@ -69,7 +69,7 @@ Network.add(layer)
 Adds a layer instance on top of the layer stack.
 
 ### Arguments
-- **layer**: A layer instance.
+- **layer**: Layer instance.
 
 ### Raises:
 - **TypeError**: If `layer` is not a layer instance.
@@ -108,7 +108,7 @@ Network.build(input_shape)
 Builds the network based on the given input shape.
 
 ### Arguments
-- **input_shape**: The shape of the input to the network.
+- **input_shape**: Tuple of integers. The shape of the input to the network.
 
 ## `compile` method
 ```py
@@ -129,7 +129,7 @@ Network.call(inputs)
 Calls the network on a given set of inputs.
 
 ### Arguments
-- **inputs**: An N-D array of inputs for the network with the shape of `(batches, ...)`
+- **inputs**: Numpy array of inputs for the network with the shape of `(batches, ...)`.
 
 ### Returns
 The outputs for the network after feeding the inputs forward through it.
@@ -151,13 +151,13 @@ Network.fit(
 Trains the network for a fixed number of epochs.
 
 ### Arguments
-- **x**: An N-D array. The input data.
-- **y**: An N-D array. The target data to train the network on.
+- **x**: Numpy array. The input data.
+- **y**: Numpy array. The target data to train the network on.
 - **batch_size**: Integer. The number of samples per gradient update.
 - **epochs**: Integer. The number of epochs to train the network
 - **verbose**: Boolean. Whether to train the network verbosely. When `True`, a progress bar is displayed and the loss and accuracy of testing the network is shown after each epoch.
-- **validation_split**: A float between 0 and 1. The fraction of the data to be used as validation data. The network will set apart this fraction of the training data, will not train on it, and will evaluate the loss and accuracy on it at the end of each epoch. The validation data is selected from the last samples in the `x` and `y` data provided, before shuffling.
-- **validation_data**: A tuple (x, y) containing validation data on which to evaluate the loss and accuracy at the end of each epoch. The model will not be trained on this data. `validation_data` will override `validation_split`.
+- **validation_split**: Float between 0 and 1. The fraction of the data to be used as validation data. The network will set apart this fraction of the training data, will not train on it, and will evaluate the loss and accuracy on it at the end of each epoch. The validation data is selected from the last samples in the `x` and `y` data provided, before shuffling.
+- **validation_data**: Tuple (x, y) containing validation data on which to evaluate the loss and accuracy at the end of each epoch. The model will not be trained on this data. `validation_data` will override `validation_split`.
 - **shuffle**: Boolean. Whether to shuffle the training data before each epoch.
 
 ## `evaluate_loss` method
@@ -168,8 +168,8 @@ Network.evaluate_loss(x, y)
 Returns the loss of the network for a given set of inputs and outputs.
 
 ### Arguments
-- **x**: A Numpy array. The inputs to evaluate the network with.
-- **y**: A Numpy array. The target outputsn to evaluate the network with.
+- **x**: Numpy array. The inputs to evaluate the network with.
+- **y**: Numpy array. The target outputsn to evaluate the network with.
 
 ### Returns
 A float value. The total loss of the network.
@@ -182,8 +182,8 @@ Network.evaluate_accuracy(x, y)
 Returns the accuracy of the network for a given set of inputs and outputs.
 
 ### Arguments
-- **x**: A Numpy array. The inputs to evaluate the network with.
-- **y**: A Numpy array. The target outputsn to evaluate the network with.
+- **x**: Numpy array. The inputs to evaluate the network with.
+- **y**: Numpy array. The target outputsn to evaluate the network with.
 
 ### Returns
 A float value. The accuracy of the network for all given inputs and outputs.
@@ -197,8 +197,8 @@ Returns the loss and accuracy of the network for a given set of inputs and outpu
 Computation is done in batches.
 
 ### Arguments
-- **x**: A Numpy array. The inputs to evaluate the network with.
-- **y**: A Numpy array. The target outputsn to evaluate the network with.
+- **x**: Numpy array. The inputs to evaluate the network with.
+- **y**: Numpy array. The target outputsn to evaluate the network with.
 - **batch_size**: Integer. The number of samples per batch of computation.
 - **verbose**: Boolean. Whether to evalute the network verbosely. If `True`, a progress bar and the final evaluation metrics are displayed.
 
@@ -214,7 +214,7 @@ Generates output predictions for a set of inputs.
 Computation is done in batches. This method is designed for batch processing of large inputs. For small numbers of inputs, directly use `call()` for faster execution.
 
 ### Arguments
-- **x**: A Numpy array. The inputs to predict using the network.
+- **x**: Numpy array. The inputs to predict using the network.
 - **batch_size**: Integer. The number of samples per batch.
 - **verbose**: Boolean. Whether to predict verbosely. If `True`, a progress bar is displayed.
 
@@ -287,7 +287,7 @@ Network.set_variables(variables)
 Sets the variables of the network from a list of layer variables.
 
 ### Arguments
-- **variables**: A list containing valid layer variables for the network.
+- **variables**: List containing valid layer variables for the network.
 
 ### Raises
 - **ValueError**: If the length of the variables doesn't match the amount of layers in the network.
