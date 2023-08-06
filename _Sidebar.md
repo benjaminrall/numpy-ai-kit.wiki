@@ -50,3 +50,5 @@
 * [Reinforcement Learning](https://github.com/benjaminrall/pyai/wiki/Reinforcement-Learning)
 * [Search Algorithms](https://github.com/benjaminrall/pyai/wiki/Search-Algorithms)
 * [Backend](https://github.com/benjaminrall/pyai/wiki/Backend)
+  * [Utilities](https://github.com/benjaminrall/pyai/wiki/Utilities)
+  * [Progress Bar](https://github.com/benjaminrall/pyai/wiki/Progress-Bar)
