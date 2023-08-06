@@ -1,3 +1,7 @@
+```py
+pyai.nn.Network(layers)
+```
+
 A neural network model consisting of a linear stack of layers through which data is passed. It is the heart of all PyAI neural networks, and can be greatly customised and used for a vast amount of classification tasks.
 
 To create a model, you can either pass a list of layer instances to the constructor or you can add them to an existing `Network` instance using the `add` method.
