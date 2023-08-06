@@ -1,3 +1,11 @@
+Neural Networks are a powerful machine learning model at the heart of deep learning algorithms. Their name and structure are inspired by the human brain, mimicking the way that biological neurons signal to one another. They are comprised of an array of connected layers through which data is passed to produce an output. They rely on training data to learn and improve their accuracy over time. Once sufficiently trained and optimised, they are incredibly powerful for classifying lots of data in a short time.
+
+*Some descriptions and examples in this wiki are from the Keras API reference, since it has succinct explanations of functions that are the same in both Keras and PyAI. The full Keras API reference can be found <a href="https://keras.io/api/" target="_blank">here</a>.*
+
+## Network
+
+The `Network` class groups a linear stack of layers into a sequential neural network.
+
 ## [Layers](https://github.com/benjaminrall/pyai/wiki/Layers)
 * [Activation](https://github.com/benjaminrall/pyai/wiki/Layers#activation)
 * [Dense](https://github.com/benjaminrall/pyai/wiki/Layers#dense)
