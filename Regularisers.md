@@ -42,7 +42,7 @@ The L1 regularisation penalty is computed as: `loss = factor * reduce_sum(abs(x)
 ```
 
 ### Arguments
-- **factor**: A float value. The L1 regularisation factor.
+- **factor**: Float. The L1 regularisation factor.
 
 ## L2
 ```py
@@ -62,7 +62,7 @@ The L2 regularisation penalty is computed as: `loss = factor * reduce_sum(square
 ```
 
 ### Arguments
-- **factor**: A float value. The L2 regularisation factor.
+- **factor**: Float. The L2 regularisation factor.
 
 ## L1L2
 ```py
@@ -84,5 +84,5 @@ The L2 regularisation penalty is computed as: `loss = l2_factor * reduce_sum(squ
 ```
 
 ### Arguments
-- **l1_factor**: A float value. The L1 regularisation factor.
-- **l2_factor**: A float value. The L2 regularisation factor.
+- **l1_factor**: Float. The L1 regularisation factor.
+- **l2_factor**: Float. The L2 regularisation factor.
