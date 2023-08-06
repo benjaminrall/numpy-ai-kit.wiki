@@ -50,7 +50,7 @@ Dilates an array by inserting gaps between its rows and columns.
 
 ### Arguments
 - **x**: Numpy array with shape `(batches, rows, cols, ...)`.
-- **dilation_factor**: Tuple of integers. The factors by which to dilate the array in each direction.
+- **dilation_factor**: Tuple of 2 integers. The factors by which to dilate the array in each direction.
 
 ### Returns
 The dilated Numpy array.
