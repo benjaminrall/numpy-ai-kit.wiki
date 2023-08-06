@@ -35,7 +35,7 @@ The L1 regularisation penalty is computed as: `loss = factor * reduce_sum(abs(x)
 
 ### Example
 ```py
->>> x = np.array([-1, 0.5, 4, -0.2]
+>>> x = np.array([-1.0, 0.5, 4.0, -0.2]
 >>> regulariser = pyai.nn.regularisers.L1()
 >>> regulariser(x)
 0.057
@@ -55,7 +55,7 @@ The L2 regularisation penalty is computed as: `loss = factor * reduce_sum(square
 
 ### Example
 ```py
->>> x = np.array([-1, 0.5, 4, -0.2]
+>>> x = np.array([-1.0, 0.5, 4.0, -0.2]
 >>> regulariser = pyai.nn.regularisers.L2()
 >>> regulariser(x)
 0.1729
@@ -77,7 +77,7 @@ The L2 regularisation penalty is computed as: `loss = l2_factor * reduce_sum(squ
 
 ### Example
 ```py
->>> x = np.array([-1, 0.5, 4, -0.2]
+>>> x = np.array([-1.0, 0.5, 4.0, -0.2]
 >>> regulariser = pyai.nn.regularisers.L1L2()
 >>> regulariser(x)
 0.2299
