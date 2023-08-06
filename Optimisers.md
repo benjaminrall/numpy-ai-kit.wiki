@@ -37,8 +37,8 @@ w = w + momentum * velocity - eta * g
 ```
 
 ### Arguments
-- **eta**: A float value. The learning rate.
-- **momentum**: A float hyperparameter >= 0 that accelerates gradient descent in the relevant direction and dampens oscillations.
+- **eta**: Float. The learning rate.
+- **momentum**: Float hyperparameter >= 0 that accelerates gradient descent in the relevant direction and dampens oscillations.
 - **nesterov**: Boolean. Whether to apply Nesterov momentum.
 
 ## RMSprop
@@ -51,8 +51,8 @@ Optimiser that implements the RMSprop algorithm.
 RMSprop maintains a moving (discounted) average of the square of gradients, and divides the gradient by the root of this average. This implementation of RMSprop uses plain momentum and not Nesterov momentum.
 
 ### Arguments
-- **eta**: A float value. The initial value of the learning rate.
-- **rho**: A float value. Discounting factor for old gradients.
+- **eta**: Float. The initial value of the learning rate.
+- **rho**: Float. Discounting factor for old gradients.
 
 ## Adadelta
 ```py
@@ -68,8 +68,8 @@ Adadelta optimisation is a stochastic gradient descent method that is based on a
 Adadelta is a more robust extension of Adagrad that adapts learning rates based on a moving windows of gradient updates, instead of accumulating all past gradients. This way, Adadelta continues learning even when many updates have been done.
 
 ### Arguments
-- **eta**: A float value. The initial value for the learning rate.
-- **rho**: A float value. The decay rate.
+- **eta**: Float. The initial value for the learning rate.
+- **rho**: Float. The decay rate.
 
 ## Adagrad
 ```py
@@ -81,8 +81,8 @@ Optimiser that implements the Adagrad algorithm.
 Adagrad is an optimiser with parameter-specific learning rates, which are adapted relative to how frequently a parameter gets updated during training. The more updates a parameter receives, the smaller the updates.
 
 ### Arguments
-- **eta**: A float value. The initial value for the learning rate.
-- **initial_accumulator_value**: A float value. Starting value for the accumulators (per-parameter momentum values). Must be non-negative.
+- **eta**: Float. The initial value for the learning rate.
+- **initial_accumulator_value**: Float. Starting value for the accumulators (per-parameter momentum values). Must be non-negative.
 
 ## Adamax
 ```py
@@ -110,9 +110,9 @@ w = w - current_eta * m / (u + epsilon)
 ```
 
 ### Arguments
-- **eta**: A float value. The learning rate.
-- **beta_1**: A float value. The exponential decay rate for the 1st moment estimates.
-- **beta_2**: A float value. The exponential decay rate for the exponentially weighted infinity norm.
+- **eta**: Float. The learning rate.
+- **beta_1**: Float. The exponential decay rate for the 1st moment estimates.
+- **beta_2**: Float. The exponential decay rate for the exponentially weighted infinity norm.
 
 ## Adam
 ```py
@@ -124,9 +124,9 @@ Optimiser that implements the Adam algorithm.
 Adam optimisation is a stochastic gradient descent method that is based on adaptive estimation of first-order and second-order moments. It is computationally efficient, has little memory requirement, invariant to diagonal rescaling of gradients, and is well suited for problems that are large in terms of data/parameters.
 
 ### Arguments
-- **eta**: A float value. The learning rate.
-- **beta_1**: A float value. The exponential decay rate for the 1st moment estimates.
-- **beta_2**: A float value. The exponential decay rate for the 2nd moment estimates.
+- **eta**: Float. The learning rate.
+- **beta_1**: Float. The exponential decay rate for the 1st moment estimates.
+- **beta_2**: Float. The exponential decay rate for the 2nd moment estimates.
 - **bias_correction**: Boolean. Whether to use bias correction for the 1st and 2nd moment estimates.
 
 ## AdamW
@@ -141,10 +141,10 @@ Optimiser that implements the AdamW algorithm.
 AdamW optimisation is a stochastic gradient descent method that is based on adaptive estimation of first-order and second-order moments with an added method to decay weights.
 
 ### Arguments
-- **eta**: A float value. The learning rate.
-- **weight_decay**: A float value. The weight decay rate.
-- **beta_1**: A float value. The exponential decay rate for the 1st moment estimates.
-- **beta_2**: A float value. The exponential decay rate for the 2nd moment estimates.
+- **eta**: Float. The learning rate.
+- **weight_decay**: Float. The weight decay rate.
+- **beta_1**: Float. The exponential decay rate for the 1st moment estimates.
+- **beta_2**: Float. The exponential decay rate for the 2nd moment estimates.
 - **bias_correction**: Boolean. Whether to use bias correction for the 1st and 2nd moment estimates.
 
 ## Nadam
@@ -157,7 +157,7 @@ Optimiser that implements the Nadam algorithm.
 An adaptation of the Adam algorithm that uses Nesterov momentum.
 
 ### Arguments
-- **eta**: A float value. The learning rate.
-- **beta_1**: A float value. The exponential decay rate for the 1st moment estimates.
-- **beta_2**: A float value. The exponential decay rate for the 2nd moment estimates.
+- **eta**: Float. The learning rate.
+- **beta_1**: Float. The exponential decay rate for the 1st moment estimates.
+- **beta_2**: Float. The exponential decay rate for the 2nd moment estimates.
 - **bias_correction**: Boolean. Whether to use bias correction for the 1st and 2nd moment estimates.
