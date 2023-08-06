@@ -108,3 +108,5 @@ Trains the network for a fixed number of epochs.
 ## `save` method
 ## `load` method
 ## `get_variables` method
+## `set_variables` method
+## `save_variables` method
