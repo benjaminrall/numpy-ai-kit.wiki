@@ -1,5 +1,5 @@
 ```py
-pyai.nn.Network(layers=[])
+pyai.nn.Network(layers=None)
 ```
 
 A neural network model consisting of a linear stack of layers through which data is passed. It is the heart of all PyAI neural networks, and can be greatly customised and used for a vast amount of classification tasks.
