@@ -1,5 +1,59 @@
 A neural network model consisting of a linear stack of layers through which data is passed. It is the heart of all PyAI neural networks, and can be greatly customised and used for a vast amount of classification tasks.
 
+To create a model, you can either pass a list of layer instances to the constructor or you can add them to an existing `Network` instance using the `add` method.
+
+### Example MNIST convnet with PyAI
+```py
+import pyai
+from pyai.backend import one_hot_encode
+from pyai.nn.layers import Conv2D, MaxPooling2D, Flatten, Dropout, Dense
+
+# Sets data parameters
+num_classes = 10
+input_shape = (28, 28)
+
+# Using Keras to load the MNIST dataset
+from keras.datasets import mnist
+(x_train, y_train), (x_test, y_test) = mnist.load_data()
+
+# Scale images to [0, 1] range
+x_train = x_train / 255
+x_test = x_test / 255
+
+# Performs one-hot encoding on class labels
+y_train = one_hot_encode(y_train, num_classes)
+y_test = one_hot_encode(y_test, num_classes)
+
+# Creates the network
+network = pyai.nn.Network([
+    Conv2D(32, (3, 3), activation='relu'),
+    MaxPooling2D(),
+    Conv2D(64, (3, 3), activation='relu'),
+    MaxPooling2D(),
+    Flatten(),
+    Dropout(0.5),
+    Dense(10, activation='softmax')
+])
+
+# Builds and compiles the network
+network.build(input_shape)
+network.compile(optimiser='adam', loss='categorical_crossentropy')
+
+# Prints a summary of the network before training
+network.summary()
+
+# Trains the network
+batch_size = 128
+epochs = 15
+network.fit(x_train, y_train, batch_size, epochs, validation_split=0.1)
+
+# Evaluates and saves the trained network
+network.evaluate(x_test, y_test)
+network.save('mnist_network.pyai')
+```
+
+This network achieves ~99% test accuracy on MNIST.
+
 ## `add` method
 ```py
 Network.add(layer)
