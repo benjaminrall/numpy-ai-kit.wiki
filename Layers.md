@@ -33,13 +33,13 @@ array([[0., 1., 2.],
 ```
 
 ### Arguments
-- **activation**: An instance of an activation function object, such as `pyai.nn.activations.relu`, or the string name of an activation function such as `'relu'`.
+- **activation**: Instance of an activation function object, such as `pyai.nn.activations.relu`, or the string name of an activation function such as `'relu'`.
 
 ### Input
-An N-D tensor with any shape.
+Numpy array with any shape.
 
 ### Output
-An N-D tensor with the same shape as the input.
+Numpy array with the same shape as the input.
 
 ## Dense
 ```py
@@ -70,17 +70,17 @@ If the input to the layer has a rank greater than 2, then `Dense` computes the d
 ```
 
 ### Arguments
-- **units**: Positive integer, the amount of units in the output.
+- **units**: Positive integer. The amount of units in the output.
 - **activation**: Activation function to use. If `None` is specified, no activation is applied.
 - **weight_initialiser**: Initialiser for the `weights` matrix.
 - **bias_initialiser**: Initialiser for the `bias` vector.
 - **weight_regulariser**: Regulariser function applied to the `weights` matrix.
 
 ### Input
-An N-D tensor with shape `(batch_size, ..., input_dim)`.
+Numpy array with shape `(batch_size, ..., input_dim)`.
 
 ### Output
-An N-D tensor with shape `(batch_size, ..., units)`.
+Numpy array with shape `(batch_size, ..., units)`.
 
 ## Conv2D
 ```py
@@ -112,19 +112,19 @@ This layer creates convolutional kernels that are convolved with the layer input
 ```
 
 ### Arguments
-- **filters**: Positive integer, the amount of output filters in the convolution and therefore the dimensionality of the output space.
-- **kernel_size**: A tuple of 2 integers specifying the height and width of the 2D kernels.
-- **strides**: A tuple of 2 integers specifying the strides of the convolution along the height and width.
+- **filters**: Positive integer. The amount of output filters in the convolution and therefore the dimensionality of the output space.
+- **kernel_size**: Tuple of 2 integers specifying the height and width of the 2D kernels.
+- **strides**: Tuple of 2 integers specifying the strides of the convolution along the height and width.
 - **activation**: Activation function to use. If `None` is specified, no activation is applied.
 - **kernel_initialiser**: Initialiser for the `kernels` matrix.
 - **bias_initialiser**: Initialiser for the `bias` vector.
 - **kernel_regulariser**: Regulariser function applied to the `kernels` matrix.
 
 ### Input
-A 4D tensor with shape `(batch_size, rows, cols, channels)`. If a tensor with shape `(batch_size, rows, cols)` is provided, a `channels` size of 1 is implied.
+A 4D Numpy array with shape `(batch_size, rows, cols, channels)`. If a tensor with shape `(batch_size, rows, cols)` is provided, a `channels` size of 1 is implied.
 
 ### Output
-A 4D tensor with shape `(batch_size, new_rows, new_cols, filters)`. The `rows` and `cols` values are changed depending on the `kernel_size` and `strides`.
+A 4D Numpy array with shape `(batch_size, new_rows, new_cols, filters)`. The `rows` and `cols` values are changed depending on the `kernel_size` and `strides`.
 
 ## MaxPooling2D
 ```py
@@ -151,14 +151,14 @@ array([[[5., 6.],
 ```
 
 ### Arguments
-- **pool_size**: A tuple of 2 integers specifying the height and width of the pooling window.
-- **strides**: A tuple of 2 integers specifying the strides of the pooling window along the height and width. If `strides` is `None`, it will default to `pool_size`.
+- **pool_size**: Tuple of 2 integers specifying the height and width of the pooling window.
+- **strides**: Tuple of 2 integers specifying the strides of the pooling window along the height and width. If `strides` is `None`, it will default to `pool_size`.
 
 ### Input
-A 4D tensor with shape `(batch_size, rows, cols, channels)` or a 3D tensor with shape `(batch_size, rows, cols)`, where the input is treated as if it has a `channels` size of 1.
+A 4D Numpy array with shape `(batch_size, rows, cols, channels)` or a 3D Numpy array with shape `(batch_size, rows, cols)`, where the input is treated as if it has a `channels` size of 1.
 
 ### Output
-A 4D tensor with shape `(batch_size, output_rows, output_cols, channels)` or a 3D tensor with shape `(batch_size, output_rows, output_cols)`, depending on the dimensionality of the input. The number of output rows and columns can be calculated using: `output_shape = (input_shape - pool_size) // strides + 1`.
+A 4D Numpy array with shape `(batch_size, output_rows, output_cols, channels)` or a 3D Numpy array with shape `(batch_size, output_rows, output_cols)`, depending on the dimensionality of the input. The number of output rows and columns can be calculated using: `output_shape = (input_shape - pool_size) // strides + 1`.
 
 ## AveragePooling2D
 ```py
@@ -185,14 +185,14 @@ array([[[3., 4.],
 ```
 
 ### Arguments
-- **pool_size**: A tuple of 2 integers specifying the height and width of the pooling window.
-- **strides**: A tuple of 2 integers specifying the strides of the pooling window along the height and width. If `strides` is `None`, it will default to `pool_size`.
+- **pool_size**: Tuple of 2 integers specifying the height and width of the pooling window.
+- **strides**: Tuple of 2 integers specifying the strides of the pooling window along the height and width. If `strides` is `None`, it will default to `pool_size`.
 
 ### Input
-A 4D tensor with shape `(batch_size, rows, cols, channels)` or a 3D tensor with shape `(batch_size, rows, cols)`, where the input is treated as if it has a `channels` size of 1.
+A 4D Numpy array with shape `(batch_size, rows, cols, channels)` or a 3D Numpy array with shape `(batch_size, rows, cols)`, where the input is treated as if it has a `channels` size of 1.
 
 ### Output
-A 4D tensor with shape `(batch_size, output_rows, output_cols, channels)` or a 3D tensor with shape `(batch_size, output_rows, output_cols)`, depending on the dimensionality of the input. The number of output rows and columns can be calculated using: `output_shape = (input_shape - pool_size) // strides + 1`.
+A 4D Numpy array with shape `(batch_size, output_rows, output_cols, channels)` or a 3D Numpy array with shape `(batch_size, output_rows, output_cols)`, depending on the dimensionality of the input. The number of output rows and columns can be calculated using: `output_shape = (input_shape - pool_size) // strides + 1`.
 
 ## Flatten
 ```py
@@ -212,10 +212,10 @@ Flattens the input without affecting the batch size.
 ```
 
 ### Input
-An N-D tensor with shape `(batch_size, ...)`.
+Numpy array with shape `(batch_size, ...)`.
 
 ### Output
-A 2D tensor with shape `(batch_size, flattened_dims)`.
+A 2D Numpy array with shape `(batch_size, flattened_dims)`.
 
 ## Dropout
 ```py
@@ -250,7 +250,7 @@ array([[ 0. ,  1.25],
 - **rate**: Float between 0 and 1, the fraction of the input units to drop.
 
 ### Input
-An N-D tensor with any shape.
+Numpy array with any shape.
 
 ### Output
-An N-D tensor with the same shape as the input.
+Numpy array with the same shape as the input.
