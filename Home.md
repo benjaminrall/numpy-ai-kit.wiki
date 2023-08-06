@@ -5,3 +5,5 @@ PyAI is an Artificial Intelligence library built from scratch using pure Python 
 * [Reinforcement Learning](https://github.com/benjaminrall/pyai/wiki/Reinforcement-Learning)
 * [Search Algorithms](https://github.com/benjaminrall/pyai/wiki/Search-Algorithms)
 * [Backend](https://github.com/benjaminrall/pyai/wiki/Backend)
+
+*PyAI Wiki v0.1.0*
