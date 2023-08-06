@@ -98,7 +98,7 @@ Retrieves a layer based on its index.
 - **IndexError**: If the index is out of range.
 
 ### Returns
-The layer instance at the given index.
+Layer instance at the given index.
 
 ## `build` method
 ```py
@@ -132,7 +132,7 @@ Calls the network on a given set of inputs.
 - **inputs**: Numpy array of inputs for the network with the shape of `(batches, ...)`.
 
 ### Returns
-The outputs for the network after feeding the inputs forward through it.
+Numpy array of outputs for the network after feeding the inputs forward through it.
 
 ## `fit` method
 ```py
@@ -172,7 +172,7 @@ Returns the loss of the network for a given set of inputs and outputs.
 - **y**: Numpy array. The target outputsn to evaluate the network with.
 
 ### Returns
-A float value. The total loss of the network.
+Float. The total loss of the network.
 
 ## `evaluate_accuracy` method
 ```py
@@ -186,7 +186,7 @@ Returns the accuracy of the network for a given set of inputs and outputs.
 - **y**: Numpy array. The target outputsn to evaluate the network with.
 
 ### Returns
-A float value. The accuracy of the network for all given inputs and outputs.
+Float. The accuracy of the network for all given inputs and outputs.
 
 ## `evaluate` method
 ```py
@@ -203,7 +203,7 @@ Computation is done in batches.
 - **verbose**: Boolean. Whether to evalute the network verbosely. If `True`, a progress bar and the final evaluation metrics are displayed.
 
 ### Returns
-A tuple containing the loss and accuracy of the network: `(loss, accuracy)`
+Tuple of two floats containing the loss and accuracy of the network: `(loss, accuracy)`
 
 ## `predict` method
 ```py
@@ -219,7 +219,7 @@ Computation is done in batches. This method is designed for batch processing of 
 - **verbose**: Boolean. Whether to predict verbosely. If `True`, a progress bar is displayed.
 
 ### Returns
-A Numpy array containing the network's predictions.
+Numpy array containing the network's predictions.
 
 ## `penalty` method
 ```py
@@ -229,7 +229,7 @@ Network.penalty()
 Calculates the total regularisation penalty of all layers in the network.
 
 ### Returns
-A float value. The network's total regularisation penalty.
+Float. The network's total regularisation penalty.
 
 ## `summary` method
 ```py
@@ -267,7 +267,7 @@ Loads and deserialises a network.
 - **OSError**: If the file cannot be loaded correctly.
 
 ### Returns
-The `Network` instance the was saved at the specified path.
+Network instance that was saved at the specified path.
 
 ## `get_variables` method
 ```py
@@ -277,7 +277,7 @@ Network.get_variables()
 Retrieves the variables of all layers in the network.
 
 ### Returns
-A list containing each layer's `variables` in sequence.
+List containing each layer's `variables` in sequence.
 
 ## `set_variables` method
 ```py
