@@ -31,7 +31,7 @@ An initialiser instance is callable, taking a single tuple defining the shape of
 pyai.nn.initialisers.Zeros()
 ```
 
-Initialiser that generates tensors initialised to 0.
+Initialiser that generates Numpy arrays initialised to 0.
 
 ### Example
 ```py
@@ -46,7 +46,7 @@ array([[0., 0.],
 pyai.nn.initialisers.Ones()
 ```
 
-Initialiser that generates tensors initialised to 0.
+Initialiser that generates Numpy arrays initialised to 0.
 
 ### Example
 ```py
@@ -61,7 +61,7 @@ array([[1., 1.],
 pyai.nn.initialisers.Constant(value=0)
 ```
 
-Initialiser that generates tensors with constant values.
+Initialiser that generates Numpy arrays with constant values.
 
 ### Example
 ```py
@@ -72,14 +72,14 @@ array([[3., 3.],
 ```
 
 ### Arguments
-- **value**: A float value with which generated tensors will be filled.
+- **value**: A float value with which generated Numpy arrays will be filled.
 
 ## RandomUniform
 ```py
 pyai.nn.initialisers.RandomUniform(low=-0.05, high=0.05)
 ```
 
-Initialiser that generates tensors with a uniform distribution.
+Initialiser that generates Numpy arrays with a uniform distribution.
 
 ### Example
 ```py
@@ -99,7 +99,7 @@ array([[0.5488135 , 0.71518937],
 pyai.nn.initialisers.RandomNormal(mean=0.0, stddev=0.05)
 ```
 
-Initialiser that generates tensors with a normal distribution.
+Initialiser that generates Numpy arrays with a normal distribution.
 
 ### Example
 ```py
@@ -121,7 +121,7 @@ pyai.nn.initialisers.GlorotUniform()
 
 The Glorot uniform initialiser, also called the Xavier uniform initialiser.
 
-Draws samples from a uniform distribution within `[-limit, limit]`, where `limit = sqrt(6 / (fan_in + fan_out))` (`fan_in` is the number of input units in the weight tensor and `fan_out` is the number of output units).
+Draws samples from a uniform distribution within `[-limit, limit]`, where `limit = sqrt(6 / (fan_in + fan_out))` (`fan_in` is the number of input units in the weight array and `fan_out` is the number of output units).
 
 ### Example
 ```py
@@ -139,7 +139,7 @@ pyai.nn.initialisers.GlorotNormal()
 
 The Glorot normal initialiser, also called the Xavier normal initialiser.
 
-Draws samples from a normal distribution centred on 0 with `stddev = sqrt(2 / (fan_in + fan_out))` where `fan_in` is the number of input units in the weight tensor and `fan_out` is the number of output units.
+Draws samples from a normal distribution centred on 0 with `stddev = sqrt(2 / (fan_in + fan_out))` where `fan_in` is the number of input units in the weight array and `fan_out` is the number of output units.
 
 ### Example
 ```py
@@ -157,7 +157,7 @@ pyai.nn.initialisers.HeUniform()
 
 He uniform variance scaling initialiser.
 
-Draws samples from a uniform distribution within `[-limit, limit]`, where `limit = sqrt(6 / fan_in)` (`fan_in` is the number of input units in the weight tensor).
+Draws samples from a uniform distribution within `[-limit, limit]`, where `limit = sqrt(6 / fan_in)` (`fan_in` is the number of input units in the weight array).
 
 ### Example
 ```py
@@ -175,7 +175,7 @@ pyai.nn.initialisers.HeNormal()
 
 He normal initialiser.
 
-Draws samples from a normal distribution centred on 0 with `stddev = sqrt(2 / fan_in)` where `fan_in` is the number of input units in the weight tensor.
+Draws samples from a normal distribution centred on 0 with `stddev = sqrt(2 / fan_in)` where `fan_in` is the number of input units in the weight array.
 
 ### Example
 ```py
