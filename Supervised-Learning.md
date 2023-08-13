@@ -1,1 +1,6 @@
-Supervised learning.
+## [Naive Bayes](https://github.com/benjaminrall/pyai/wiki/Naive-Bayes)
+  * [GaussianNB](https://github.com/benjaminrall/pyai/wiki/Naive-Bayes#gaussiannb)
+  * [MultinomialNB](https://github.com/benjaminrall/pyai/wiki/Naive-Bayes#multinomialnb)
+  * [ComplementNB](https://github.com/benjaminrall/pyai/wiki/Naive-Bayes#complementnb)
+  * [BernoulliNB](https://github.com/benjaminrall/pyai/wiki/Naive-Bayes#bernoullinb)
+  * [CategoricalNB](https://github.com/benjaminrall/pyai/wiki/Naive-Bayes#categoricalnb)
