@@ -4,6 +4,8 @@ PyAI is an Artificial Intelligence library built from scratch using pure Python 
 * [Supervised Learning](https://github.com/benjaminrall/pyai/wiki/Supervised-Learning)
 * [Reinforcement Learning](https://github.com/benjaminrall/pyai/wiki/Reinforcement-Learning)
 * [Search Algorithms](https://github.com/benjaminrall/pyai/wiki/Search-Algorithms)
+* [Preprocessing](https://github.com/benjaminrall/pyai/wiki/Preprocessing)
+* [Feature Extraction](https://github.com/benjaminrall/pyai/wiki/Feature-Extraction)
 * [Backend](https://github.com/benjaminrall/pyai/wiki/Backend)
 
 *PyAI Wiki v0.1.0*
