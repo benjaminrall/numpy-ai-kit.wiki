@@ -6,19 +6,19 @@ This wiki contains comprehensive documentation, API references, and usage exampl
 
 ## Library Modules
 
-### [[Neural Networks]]
+### [[Neural Networks|nn]]
 Documentation for building and training deep neural network models.
 
-### [[Supervised Learning]]
+### [[Supervised Learning|supervised]]
 Classical supervised machine learning algorithms for classification and regression.
 
-### [[Preprocessing]]
+### [[Preprocessing|preprocessing]]
 Tools for preparing and cleaning data for training.
 
-### [[Feature Extraction]]
+### [[Feature Extraction|feature-extraction]]
 Methods for transforming raw data (text, images) into numerical features.
 
-### [[Backend]]
+### [[Backend|backend]]
 Core infrastructure used by all other modules.
 
 ## Quick Links

@@ -1,27 +1,27 @@
-Neural Networks are a powerful machine learning model at the heart of deep learning algorithms. Their name and structure are inspired by the human brain, mimicking the way that biological neurons signal to one another. They are comprised of an array of connected layers through which data is passed to produce an output. They rely on training data to learn and improve their accuracy over time. Once sufficiently trained and optimised, they are incredibly powerful for classifying lots of data in a short time.
+# Neural Networks
 
-*Some descriptions and examples in this wiki are from the Keras API reference, since it contains succinct explanations of functions that are the same in both Keras and PyAI. The full Keras API reference can be found [here](https://keras.io/api/).*
+Neural Networks are the foundational models of deep learning, represented as a series of connected layers that perform mathematical transformations on their input data. Given a set of training data, these networks are optimised to minimise error, thereby improving their accuracy. They are particularly powerful for complex tasks such as image classification and regression, and Numpy AI provides a clear, high-level API for defining and using these architectures.
 
-## [Network](https://github.com/benjaminrall/pyai/wiki/Network)
-* [add method](https://github.com/benjaminrall/pyai/wiki/Network#add-method)
-* [pop method](https://github.com/benjaminrall/pyai/wiki/Network#pop-method)
-* [get_layer method](https://github.com/benjaminrall/pyai/wiki/Network#get_layer-method)
-* [build method](https://github.com/benjaminrall/pyai/wiki/Network#build-method)
-* [compile method](https://github.com/benjaminrall/pyai/wiki/Network#compile-method)
-* [call method](https://github.com/benjaminrall/pyai/wiki/Network#call-method)
-* [fit method](https://github.com/benjaminrall/pyai/wiki/Network#fit-method)
-* [evaluate_loss method](https://github.com/benjaminrall/pyai/wiki/Network#evaluate_loss-method)
-* [evaluate_accuracy method](https://github.com/benjaminrall/pyai/wiki/Network#evaluate_accuracy-method)
-* [evaluate method](https://github.com/benjaminrall/pyai/wiki/Network#evaluate-method)
-* [predict method](https://github.com/benjaminrall/pyai/wiki/Network#predict-method)
-* [penalty method](https://github.com/benjaminrall/pyai/wiki/Network#penalty-method)
-* [summary method](https://github.com/benjaminrall/pyai/wiki/Network#summary-method)
-* [save method](https://github.com/benjaminrall/pyai/wiki/Network#save-method)
-* [load method](https://github.com/benjaminrall/pyai/wiki/Network#load-method)
-* [get_variables method](https://github.com/benjaminrall/pyai/wiki/Network#get_variables-method)
-* [set_variables method](https://github.com/benjaminrall/pyai/wiki/Network#set_variables-method)
-* [save_variables method](https://github.com/benjaminrall/pyai/wiki/Network#save_variables-method)
-* [load_variables method](https://github.com/benjaminrall/pyai/wiki/Network#load_variables-method)
+> ***Note:** Some descriptions and examples in this wiki are from the Keras API reference, since it contains succinct explanations of functions that act the same in both Keras and Numpy AI. The full Keras API reference can be found [here](https://keras.io/api/).*
+
+## [[Network|nn.Network]]
+* [[add method|nn.Network#add-method]]
+* [[pop method|nn.Network#pop-method]]
+* [[get_layer method|nn.Network#get_layer-method]]
+* [[build method|nn.Network#build-method]]
+* [[compile method|nn.Network#compile-method]]
+* [[call method|nn.Network#call-method]]
+* [[fit method|nn.Network#fit-method]]
+* [[evaluate method|nn.Network#evaluate-method]]
+* [[predict method|nn.Network#predict-method]]
+* [[penalty method|nn.Network#penalty-method]]
+* [[summary method|nn.Network#summary-method]]
+* [[save method|nn.Network#save-method]]
+* [[load method|nn.Network#load-method]]
+* [[get_variables method|nn.Network#get_variables-method]]
+* [[set_variables method|nn.Network#set_variables-method]]
+* [[save_variables method|nn.Network#save_variables-method]]
+* [[load_variables method|nn.Network#load_variables-method]]
 
 ## [Layers](https://github.com/benjaminrall/pyai/wiki/Layers)
 * [Activation](https://github.com/benjaminrall/pyai/wiki/Layers#activation)
