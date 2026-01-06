@@ -15,7 +15,7 @@ Classical supervised machine learning algorithms for classification and regressi
 ### [[Preprocessing|preprocessing]]
 Tools for preparing and cleaning data for training.
 
-### [[Feature Extraction|feature-extraction]]
+### [[Feature Extraction|feature_extraction]]
 Methods for transforming raw data (text, images) into numerical features.
 
 ### [[Backend|backend]]
