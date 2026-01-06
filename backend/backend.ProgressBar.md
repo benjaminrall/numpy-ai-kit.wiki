@@ -1,3 +1,5 @@
+# Progress Bar Class
+
 ```py
 pyai.backend.ProgressBar(
     title,

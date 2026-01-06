@@ -1,1 +1,1 @@
-Registrable.
+# Registrable Class
