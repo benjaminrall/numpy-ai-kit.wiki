@@ -1,4 +1,4 @@
-* [Introduction](Home)
+* [Home](Home)
 * [Neural Networks](nn)
   * [Network Class](nn.Network)
   * [Activations](nn.activations)
