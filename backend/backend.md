@@ -1,4 +1,4 @@
-The PyAI backend API. Provides many helpful utility methods and classes.
+The Numpy AI backend API. Provides many helpful utility methods and classes.
 
 ## [Utilities](https://github.com/benjaminrall/pyai/wiki/Utilities)
 * [epsilon method](https://github.com/benjaminrall/pyai/wiki/Utilities#epsilon-method)
