@@ -4,7 +4,7 @@ Neural Networks are the foundational models of deep learning, represented as a s
 
 > ***Note:** Some descriptions and examples in this wiki are from the Keras API reference, since it contains succinct explanations of functions that act the same in both Keras and Numpy AI. The full Keras API reference can be found [here](https://keras.io/api/).*
 
-## [Network](nn.Network)
+## [Network Class](nn.Network)
 * [add method](nn.Network#add-method)
 * [pop method](nn.Network#pop-method)
 * [get_layer method](nn.Network#get_layer-method)
