@@ -1,6 +1,8 @@
-## [Naive Bayes](https://github.com/benjaminrall/pyai/wiki/Naive-Bayes)
-  * [GaussianNB](https://github.com/benjaminrall/pyai/wiki/Naive-Bayes#gaussiannb)
-  * [MultinomialNB](https://github.com/benjaminrall/pyai/wiki/Naive-Bayes#multinomialnb)
-  * [ComplementNB](https://github.com/benjaminrall/pyai/wiki/Naive-Bayes#complementnb)
-  * [BernoulliNB](https://github.com/benjaminrall/pyai/wiki/Naive-Bayes#bernoullinb)
-  * [CategoricalNB](https://github.com/benjaminrall/pyai/wiki/Naive-Bayes#categoricalnb)
+# Supervised
+
+## [Naive Bayes](supervised.naive_bayes)
+  * [GaussianNB](supervised.naive_bayes#gaussiannb)
+  * [MultinomialNB](supervised.naive_bayes#multinomialnb)
+  * [ComplementNB](supervised.naive_bayes#complementnb)
+  * [BernoulliNB](supervised.naive_bayes#bernoullinb)
+  * [CategoricalNB](supervised.naive_bayes#categoricalnb)

@@ -1,3 +1,5 @@
+# Layers
+
 Layers are the basic building blocks of all neural networks. All layers take in an input tensor and perform some computation on it to produce an output tensor. They also maintain a state, and some have trainable variables that are used during their computation.
 
 A layer instance is callable, taking a numpy array as an input and returning the output of the layer:

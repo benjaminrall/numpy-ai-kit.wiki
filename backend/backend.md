@@ -1,13 +1,19 @@
+# Backend
+
 The Numpy AI backend API. Provides many helpful utility methods and classes.
 
-## [Utilities](https://github.com/benjaminrall/pyai/wiki/Utilities)
-* [epsilon method](https://github.com/benjaminrall/pyai/wiki/Utilities#epsilon-method)
-* [epsilon_clip method](https://github.com/benjaminrall/pyai/wiki/Utilities#epsilon_clip-method)
-* [normalise_subarrays method](https://github.com/benjaminrall/pyai/wiki/Utilities#normalise_subarrays-method)
-* [one_hot_encode method](https://github.com/benjaminrall/pyai/wiki/Utilities#one_hot_encode-method)
-* [dilate method](https://github.com/benjaminrall/pyai/wiki/Utilities#dilate-method)
+## [Utils](backend.utils)
+* [epsilon method](backend.utils#epsilon-method)
+* [epsilon_clip method](backend.utils#epsilon_clip-method)
+* [normalise_subarrays method](backend.utils#normalise_subarrays-method)
+* [one_hot_encode method](backend.utils#one_hot_encode-method)
+* [dilate method](backend.utils#dilate-method)
 
-## [Progress Bar](https://github.com/benjaminrall/pyai/wiki/Progress-Bar)
-* [update method](https://github.com/benjaminrall/pyai/wiki/Progress-Bar#update-method)
-* [display method](https://github.com/benjaminrall/pyai/wiki/Progress-Bar#display-method)
-* [close method](https://github.com/benjaminrall/pyai/wiki/Progress-Bar#close-method)
+## [Progress Bar Class](backend.ProgressBar)
+* [update method](backend.ProgressBar#update-method)
+* [display method](backend.ProgressBar#display-method)
+* [close method](backend.ProgressBar#close-method)
+
+## [Registrable Class](backend.Registrable)
+
+## [Representable Class](backend.Representable)

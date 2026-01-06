@@ -1,3 +1,5 @@
+# Regularisers
+
 Regularisers allow you to apply penalties on layer variables during optimisation. These penalties are summed into the loss function that the network optimises.
 
 The names of arguments used for passing regularisers to layers depends on the layer. 

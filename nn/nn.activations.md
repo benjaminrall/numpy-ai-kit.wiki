@@ -1,3 +1,5 @@
+# Activations
+
 Activation functions can either be used through an `Activation` layer, or through the `activation` argument supported by certain forward layers such as `Dense` and `Conv2D`.
 
 For example, a network with both a `Dense` and `Activation` layer like this:

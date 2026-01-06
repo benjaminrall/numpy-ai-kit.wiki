@@ -1,3 +1,5 @@
+# Losses
+
 Loss functions are used to determine the performance of a neural network for a given set of actual outputs and target outputs. They compute the quantity that a network should seek to minimise during training in order to get the best results.
 
 Loss functions are passed as a paramater to the `compile` method of the `Network` class to determine how the network is trained and evaluated.

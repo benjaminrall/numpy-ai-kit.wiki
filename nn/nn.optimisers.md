@@ -1,3 +1,5 @@
+# Optimisers
+
 Optimisers are used to optimise the application of gradients to layer variables during the training process of a network. They are passed as a parameter to the `compile` method of the `Network` class to determine how the network is trained.
 
 ```py

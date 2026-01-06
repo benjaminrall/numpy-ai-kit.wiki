@@ -1,3 +1,5 @@
+# Network Class
+
 ```py
 pyai.nn.Network(layers=None)
 ```
