@@ -10,7 +10,7 @@ Neural Networks are the foundational models of deep learning, represented as a s
 * [[get_layer method|nn.Network#get_layer-method]]
 * [[build method|nn.Network#build-method]]
 * [[compile method|nn.Network#compile-method]]
-* [[call method|nn.Network#call-method]]
+* [call method](nn.Network#call-method)
 * [[fit method|nn.Network#fit-method]]
 * [[evaluate method|nn.Network#evaluate-method]]
 * [[predict method|nn.Network#predict-method]]
