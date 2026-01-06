@@ -1,9 +1,30 @@
-Numpy AI is a complete artificial intelligence library built from scratch using pure Python and Numpy. It aims to provide clear reference implementations of many algorithms for educational purposes. It provides flexible tools for creating and using machine learning models, as well as other AI algorithms such as search and optimisations.
+# Numpy AI Wiki
 
-* [Neural Networks](https://github.com/benjaminrall/pyai/wiki/Neural-Networks)
-* [Supervised Learning](https://github.com/benjaminrall/pyai/wiki/Supervised-Learning)
-* [Preprocessing](https://github.com/benjaminrall/pyai/wiki/Preprocessing)
-* [Feature Extraction](https://github.com/benjaminrall/pyai/wiki/Feature-Extraction)
-* [Backend](https://github.com/benjaminrall/pyai/wiki/Backend)
+Numpy AI is a complete artificial intelligence library built from scratch using pure Python and Numpy. It aims to provide clear reference implementations of many algorithms for educational purposes.
+
+This wiki contains comprehensive documentation, API references, and usage examples for all elements of the Numpy AI library.
+
+## Library Modules
+
+### [[Neural Networks]]
+Documentation for building and training deep neural network models.
+
+### [[Supervised Learning]]
+Classical supervised machine learning algorithms for classification and regression.
+
+### [[Preprocessing]]
+Tools for preparing and cleaning data for training.
+
+### [[Feature Extraction]]
+Methods for transforming raw data (text, images) into numerical features.
+
+### [[Backend]]
+Core infrastructure used by all other modules.
+
+## Quick Links
+
+* [GitHub Repository](https://github.com/benjaminrall/numpy-ai-kit)
+* [Installation Guide](https://github.com/benjaminrall/numpy-ai-kit#installation)
+* [PyPI Page](https://pypi.org/project/numpy-ai-kit/)
 
 *Numpy AI Wiki v0.1.2*
