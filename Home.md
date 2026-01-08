@@ -12,27 +12,27 @@ This wiki contains comprehensive documentation, API references, and usage exampl
 
 ### [Neural Networks](nn)
 
-Tools to build and train deep neural network models. Includes a wide range of layers, optimisers, and losses to give massive control over your networks. Also includes built-in loaders for a set of sample datasets such as MNIST and CIFAR.
+> Tools to build and train deep neural network models. Includes a wide range of layers, optimisers, and losses to give massive control over your networks. Also includes built-in loaders for a set of sample datasets such as MNIST and CIFAR.
 
 
 ### [Supervised Learning](supervised)
 
-Classical supervised machine learning algorithms for classification and regression.
+> Classical supervised machine learning algorithms for classification and regression.
 
 
 ### [Preprocessing](preprocessing)
 
-Tools for preparing and cleaning data for training.
+> Tools for preparing and cleaning data for training.
 
 
 ### [Feature Extraction](feature_extraction)
 
-Methods for transforming raw data into numerical features. Includes methods such as TF-IDF and Count vectorisers for text, and HOG (Histogram of Oriented Gradients) for computer vision. 
+> Methods for transforming raw data into numerical features. Includes methods such as TF-IDF and Count vectorisers for text, and HOG (Histogram of Oriented Gradients) for computer vision. 
 
 
 ### [Backend](backend)
 
-Core infrastructure shared between other modules.
+> Core infrastructure shared between other modules.
 
 
 ## Quick Links
