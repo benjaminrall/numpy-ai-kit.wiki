@@ -6,7 +6,7 @@
 numpyai.nn.regularisers
 ```
 
-Regularisation helps to improve model generalisation by adding a penalty term to the loss function based on the magnitude of layer weights. 
+Regularisation aims to improve model generalisation by adding a penalty term to the loss function based on the magnitude of layer weights. 
 
 Regulariser instances can be passed to layers as arguments. The names of regulariser parameters are layer-specific. 
 For example, the `Dense` layer uses `weight_regulariser`:
@@ -59,7 +59,7 @@ The resulting regularisation penalty.
 Regulariser.derivative(x)
 ```
 
-Calculates the derivative of the regularisation penalty with respect to each element in `x`.
+Calculates the derivative of the regularisation penalty with respect to each element of `x`.
 
 #### Parameters
 > **x** : *NDArray* \
