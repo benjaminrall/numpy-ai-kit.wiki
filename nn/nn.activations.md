@@ -1,4 +1,4 @@
-[⬅️ Back to Neural Network](nn)
+[⬅️ Back to Neural Networks](nn)
 
 # Activations
 
