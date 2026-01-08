@@ -30,10 +30,12 @@ Neural networks are the foundational models of deep learning, represented as a s
 * [load_variables method](nn.Network#load_variables-method)
 
 ## [Activations](nn.activations)
+* [Activation Base Class](nn.activations#activation-base-class)
 * [Linear](nn.activations#linear)
 * [Sigmoid](nn.activations#sigmoid)
 * [Tanh](nn.activations#tanh)
 * [ReLU](nn.activations#relu)
+* [Leaky ReLU](nn.activations#leaky-relu)
 * [Softmax](nn.activations#softmax)
 
 ## [Backend](nn.backend)
