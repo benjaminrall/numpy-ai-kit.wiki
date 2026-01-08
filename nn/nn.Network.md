@@ -1,26 +1,57 @@
 # Network Class
 
 ```py
-pyai.nn.Network(layers=None)
+numpyai.nn.Network(layers=[])
 ```
 
-A neural network model consisting of a linear stack of layers through which data is passed. It is the heart of all PyAI neural networks, and can be greatly customised and used for a vast amount of classification tasks.
+A sequential neural network model consisting of a linear stack of layers through which data is passed. This is the only type of network currently supported by Numpy AI, but it can still be greatly customised and used for a vast number of tasks.
 
-To create a model, you can either pass a list of layer instances to the constructor or you can add them to an existing `Network` instance using the `add` method.
+To construct a model, you can either pass a list of layer instances to the constructor or you can add them to an existing `Network` instance using the `add` method.
 
-### Example MNIST convnet with PyAI
+### Parameters
+
+> **layers** : *list[Layer], optional* \
+Initial list of layers to add to the network. Defaults to an empty list.
+
+### Attributes
+
+> **layers** : *list[Layer]* \
+List of the network's layers.
+
+> **optimiser** : *Optional[Optimiser]* \
+The optimiser to be used for training. Initialised as None until the model is compiled.
+
+> **loss** : *Optional[Loss]* \
+The loss function to be used for training. Initialised as None until the model is compiled.
+
+> **metrics** : *list[Metric | Callable]* \
+List of metrics to be evaluated by the model during training and testing. Initialised as an empty list until the model is compiled.
+
+> **input_shape** : *tuple[int, ...]* \
+The shape of the input data the network expects.
+
+> **output_shape** : *tuple[int, ...]* \
+The shape of the output data produced by the network. Only valid after the network has been built.
+
+> **built** : *bool* \
+Whether the network's layers have been initialised with weights based on an input shape.
+
+> **compiled** : *bool* \
+Whether the network has been configured with an optimiser and loss function, and is therefore ready to train.
+
+### Example MNIST convolutional network
 ```py
-import pyai
-from pyai.backend import one_hot_encode
-from pyai.nn.layers import Conv2D, MaxPooling2D, Flatten, Dropout, Dense
+import numpyai as npai
+from numpyai.backend import one_hot_encode
+from numpyai.nn.layers import Conv2D, MaxPooling2D, Flatten, Dropout, Dense
+from numpyai.nn.datasets import MNIST
 
 # Sets data parameters
 num_classes = 10
 input_shape = (28, 28, 1)
 
-# Using Keras to load the MNIST dataset
-from keras.datasets import mnist
-(x_train, y_train), (x_test, y_test) = mnist.load_data()
+# Loads MNIST sample dataset 
+(x_train, y_train), (x_test, y_test) = MNIST.load_data()
 
 # Scale images to [0, 1] range
 x_train = x_train / 255
@@ -31,19 +62,23 @@ y_train = one_hot_encode(y_train, num_classes)
 y_test = one_hot_encode(y_test, num_classes)
 
 # Creates the network
-network = pyai.nn.Network([
+network = npai.nn.Network([
     Conv2D(32, (3, 3), activation='relu'),
     MaxPooling2D(),
     Conv2D(64, (3, 3), activation='relu'),
     MaxPooling2D(),
     Flatten(),
     Dropout(0.5),
-    Dense(10, activation='softmax')
+    Dense(num_classes, activation='softmax')
 ])
 
 # Builds and compiles the network
 network.build(input_shape)
-network.compile(optimiser='adam', loss='categorical_crossentropy')
+network.compile(
+    optimiser='adam', 
+    loss='categorical_crossentropy', 
+    metrics=['categorical_accuracy']
+)
 
 # Prints a summary of the network before training
 network.summary()
@@ -55,52 +90,47 @@ network.fit(x_train, y_train, batch_size, epochs, validation_split=0.1)
 
 # Evaluates and saves the trained network
 network.evaluate(x_test, y_test)
-network.save('mnist_network.pyai')
+network.save('mnist_network.npai')
 ```
 
 This network achieves ~99% test accuracy on MNIST.
-
-### Arguments
-- **layers**: List of `Layer` instances. The initial layers added to the network.
 
 ## `add` method
 ```py
 Network.add(layer)
 ```
 
-Adds a layer instance on top of the layer stack.
+Adds a layer instance on top of the network's layer stack.
 
-### Arguments
-- **layer**: Layer instance.
-
-### Raises:
-- **TypeError**: If `layer` is not a layer instance.
+### Parameters
+> **layer** : *Layer* \
+Layer instance to be added to the network.
 
 ## `pop` method
 ```py
 Network.pop()
 ```
 
-Removes the last layer in the network.
+Removes and returns the last layer in the network.
 
-### Raises
-- **IndexError**: If there are no layers in the model.
+### Returns
+> **Optional[Layer]** \
+The removed layer or None if the network was empty.
 
 ## `get_layer` method
 ```py
 Network.get_layer(index)
 ```
 
-Retrieves a layer based on its index.
+Retrieves a layer from the network based on its index.
 
-### Arguments
-- **index**: Integer. Index of the layer to retrieve.
-
-### Raises
-- **IndexError**: If the index is out of range.
+### Parameters
+> **index** : *int* \
+Index of the layer to retrieve.
 
 ### Returns
-Layer instance at the given index.
+> **Optional[Layer]** \
+The Layer instance at the given index or None if the index was out of range.
 
 ## `build` method
 ```py
@@ -109,32 +139,52 @@ Network.build(input_shape)
 
 Builds the network based on the given input shape.
 
-### Arguments
-- **input_shape**: Tuple of integers. The shape of the input to the network.
+### Parameters
+> **input_shape** : *tuple[int, ...]* \
+The shape of the input to the network.
+Should not include the batch dimension.
+
+### Returns
+> **tuple[int, ...]** \
+The output shape of the network.
 
 ## `compile` method
 ```py
-Network.compile(optimiser='rmsprop', loss='categorical_crossentropy')
+Network.compile(
+    optimiser='rmsprop', 
+    loss='categorical_crossentropy'
+    metrics=[]
+)
 ```
 
 Configures the network for training.
 
-### Arguments
-- **optimiser**: Name of an optimiser or an optimiser instance.
-- **loss**: Name of a loss function or a loss function instance.
+### Parameters
+> **optimiser** : *str | Optimiser, optional* \
+Name of an optimiser or an optimiser instance, by default 'rmsprop'.
+
+> **loss** : *str | Loss, optional* \
+Name of a loss function or a loss function instance, by default 'categorical_crossentropy'.
+
+> **metrics** : *list[str | Metric | Callable], optional* \
+List of metric names, metric instances, or arbitrary metric functions to be used when evaluating the network, by default an empty list. Metric functions should be of the form: `(output: NDArray, target: NDArray) -> float`.
 
 ## `call` method
 ```py
-Network.call(inputs)
+Network.call(inputs, **kwargs)
 ```
 
 Calls the network on a given set of inputs.
 
-### Arguments
-- **inputs**: Numpy array of inputs for the network with the shape of `(batches, ...)`.
+Optionally, additional keyword arguments can be passed to the `call` method of all layers in the network. For example, the `training` argument (boolean) is used to allow different behaviour during training and inference in dropout layers.
+
+### Parameters
+> **inputs** : *NDArray* \
+Input data with shape (n_batches, *input_shape).
 
 ### Returns
-Numpy array of outputs for the network after feeding the inputs forward through it.
+> **NDArray** \
+Outputs of the network with shape (n_batches, *output_shape).
 
 ## `fit` method
 ```py
@@ -152,60 +202,58 @@ Network.fit(
 
 Trains the network for a fixed number of epochs.
 
-### Arguments
-- **x**: Numpy array. The input data.
-- **y**: Numpy array. The target data to train the network on.
-- **batch_size**: Integer. The number of samples per gradient update.
-- **epochs**: Integer. The number of epochs to train the network
-- **verbose**: Boolean. Whether to train the network verbosely. When `True`, a progress bar is displayed and the loss and accuracy of testing the network is shown after each epoch.
-- **validation_split**: Float between 0 and 1. The fraction of the data to be used as validation data. The network will set apart this fraction of the training data, will not train on it, and will evaluate the loss and accuracy on it at the end of each epoch. The validation data is selected from the last samples in the `x` and `y` data provided, before shuffling.
-- **validation_data**: Tuple (x, y) containing validation data on which to evaluate the loss and accuracy at the end of each epoch. The model will not be trained on this data. `validation_data` will override `validation_split`.
-- **shuffle**: Boolean. Whether to shuffle the training data before each epoch.
+### Parameters
+> **x** : *NDArray* \
+Input data with shape (n_batches, *input_shape).
 
-## `evaluate_loss` method
-```py
-Network.evaluate_loss(x, y)
-```
+> **y** : *NDArray* \
+Target output data with shape (n_batches, *output_shape).
 
-Returns the loss of the network for a given set of inputs and outputs.
+> **batch_size** : *int, optional* \
+Number of samples used per gradient update, by default 32.
 
-### Arguments
-- **x**: Numpy array. The inputs to evaluate the network with.
-- **y**: Numpy array. The target outputsn to evaluate the network with.
+> **epochs** : *int, optional* \
+Number of epochs to train the network, by default 1.
 
-### Returns
-Float. The total loss of the network.
+> **verbose** : *bool, optional* \
+Whether to train the network verbosely (with a progress bar), by default True.
 
-## `evaluate_accuracy` method
-```py
-Network.evaluate_accuracy(x, y)
-```
+> **validation_split** : *float, optional* \
+Fraction of the training data to be used as validation data, by default 0.
 
-Returns the accuracy of the network for a given set of inputs and outputs.
+> **validation_data** : *Optional[tuple[NDArray, NDArray]], optional* \
+Additional validation data in the form (val_x, val_y), by default None.
 
-### Arguments
-- **x**: Numpy array. The inputs to evaluate the network with.
-- **y**: Numpy array. The target outputsn to evaluate the network with.
-
-### Returns
-Float. The accuracy of the network for all given inputs and outputs.
+> **shuffle** : *bool, optional* \
+Whether to shuffle the training data before each epoch, by default True.
 
 ## `evaluate` method
 ```py
 Network.evaluate(x, y, batch_size=32, verbose=True)
 ```
 
-Returns the loss and accuracy of the network for a given set of inputs and outputs.
-Computation is done in batches.
+Evaluates the performance of the network using its loss and metrics.
 
-### Arguments
-- **x**: Numpy array. The inputs to evaluate the network with.
-- **y**: Numpy array. The target outputsn to evaluate the network with.
-- **batch_size**: Integer. The number of samples per batch of computation.
-- **verbose**: Boolean. Whether to evalute the network verbosely. If `True`, a progress bar and the final evaluation metrics are displayed.
+### Parameters
+> **x** : *NDArray* \
+Input data with shape (n_batches, *input_shape).
+
+> **y** : *NDArray* \
+Target output data with shape (n_batches, *output_shape).
+
+> **batch_size** : *int, optional* \
+Number of samples used per computation batch, by default 32.
+
+> **verbose** : *bool, optional* \
+Whether to evaluate the network verbosely (with a progress bar), by default True.
 
 ### Returns
-Tuple of two floats containing the loss and accuracy of the network: `(loss, accuracy)`
+> **dict[str, float]**\
+A dictionary mapping metric names to their evaluated values.
+
+### Raises
+> **RuntimeError** \
+If the network has not yet been compiled.
 
 ## `predict` method
 ```py
@@ -213,25 +261,33 @@ Network.predict(x, batch_size=32, verbose=True)
 ```
 
 Generates output predictions for a set of inputs.
-Computation is done in batches. This method is designed for batch processing of large inputs. For small numbers of inputs, directly use `call()` for faster execution.
 
-### Arguments
-- **x**: Numpy array. The inputs to predict using the network.
-- **batch_size**: Integer. The number of samples per batch.
-- **verbose**: Boolean. Whether to predict verbosely. If `True`, a progress bar is displayed.
+This method is designed for batched processing of large inputs. For small numbers of inputs, directly use `call` for faster execution.
+
+### Parameters
+> **x** : *NDArray* \
+Input data with shape (n_batches, *input_shape).
+
+> **batch_size** : *int, optional* \
+Number of samples used per computation batch, by default 32.
+
+> **verbose** : *bool, optional* \
+Whether to predict verbosely (with a progress bar), by default True.
 
 ### Returns
-Numpy array containing the network's predictions.
+> **NDArray**\
+Outputs of the network with shape (n_batches, *output_shape).
 
 ## `penalty` method
 ```py
 Network.penalty()
 ```
 
-Calculates the total regularisation penalty of all layers in the network.
+Calculates the sum of the regularisation penalties of all layers in the network.
 
 ### Returns
-Float. The network's total regularisation penalty.
+> **float**\
+The network's total regularisation penalty.
 
 ## `summary` method
 ```py
@@ -243,7 +299,8 @@ Prints a string summary of the network.
 The summary displays a table showing each layer's type, output shape, and trainable parameter number. It also displays the total number of trainable parameters in the network.
 
 ### Raises
-- **ValueError**: If `summary` is called before the network is built.
+> **RuntimeError** \
+If the network has not yet been built.
 
 ## `save` method
 ```py
@@ -252,8 +309,10 @@ Network.save(filepath)
 
 Serialises and saves a network.
 
-### Arguments
-- **filepath**: String. Path to the location at which the network will be saved. Networks must be saved in a file with the `.pyai` extension.
+### Parameters
+> **filepath** : *str* \
+Path to the location at which the network will be saved.
+Must have the `.npai` extension.
 
 ## `load` method
 ```py
@@ -262,14 +321,18 @@ Network.load(filepath)
 
 Loads and deserialises a network.
 
-### Arguments
-- **filepath**: String. Path to the saved network. Must be a file with the `.pyai` extension.
-
-### Raises
-- **OSError**: If the file cannot be loaded correctly.
+### Parameters
+> **filepath** : *str* \
+Path to the saved network.
+Must be a file with the `.npai` extension.
 
 ### Returns
-Network instance that was saved at the specified path.
+> **Network** \
+Network instance loaded from the file.
+
+### Raises
+> **OSError** \
+If the file cannot be loaded correctly.
 
 ## `get_variables` method
 ```py
@@ -279,20 +342,23 @@ Network.get_variables()
 Retrieves the variables of all layers in the network.
 
 ### Returns
-List containing each layer's `variables` in sequence.
+> **list[list[NDArray]]** \
+A list containing the variables of each layer.
 
 ## `set_variables` method
 ```py
 Network.set_variables(variables)
 ```
 
-Sets the variables of the network from a list of layer variables.
+Sets the variables of all layers in the network from a list.
 
-### Arguments
-- **variables**: List containing valid layer variables for the network.
+### Parameters
+> **variables** : *list[list[NDArray]]* \
+A list containing the variables of each layer.
 
 ### Raises
-- **ValueError**: If the length of the variables doesn't match the amount of layers in the network.
+> **ValueError** \
+If the provided variables don't match the network's specification.
 
 ## `save_variables` method
 ```py
@@ -301,8 +367,10 @@ Network.save_variables(filepath)
 
 Serialises and saves a network's variables.
 
-### Arguments
-- **filepath**: String. Path to the location at which the variables will be saved. Variables must be saved in a file with the `.vars` extension.
+### Parameters
+> **filepath** : *str* \
+Path to the location at which the variables will be saved.
+Must have the `.npaiw` extension.
 
 ## `load_variables` method
 ```py
@@ -311,8 +379,11 @@ Network.load_variables(filepath)
 
 Loads and deserialises a network's variables.
 
-### Arguments
-- **filepath**: String. Path to the saved variables. Must be a file with the `.vars` extension.
+### Parameters
+> **filepath** : *str* \
+Path to the saved variables.
+Must be a file with the `.npaiw` extension.
 
 ### Raises
-- **OSError**: If the file cannot be loaded correctly.
+> **OSError** \
+If the file cannot be loaded correctly.

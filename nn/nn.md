@@ -1,6 +1,10 @@
 # Neural Networks
 
-Neural Networks are the foundational models of deep learning, represented as a series of connected layers that perform mathematical transformations on their input data. Given a set of training data, these networks are optimised to minimise error, thereby improving their accuracy. They are particularly powerful for complex tasks such as image classification and regression, and Numpy AI provides a clear, high-level API for defining and using these architectures.
+```py
+numpyai.nn
+```
+
+Neural networks are the foundational models of deep learning, represented as a series of connected layers that perform mathematical transformations on their input data. Given a set of training data, these networks are optimised to minimise error, thereby improving their accuracy. They are particularly powerful for complex tasks such as image classification and regression, and Numpy AI provides a clear, high-level API for defining and using these architectures.
 
 > ***Note:** Some descriptions and examples in this wiki are from the Keras API reference, since it contains succinct explanations of functions that act the same in both Keras and Numpy AI. The full Keras API reference can be found [here](https://keras.io/api/).*
 
