@@ -41,4 +41,4 @@ Core infrastructure shared between other modules.
 * [Installation Guide](https://github.com/benjaminrall/numpy-ai-kit#installation)
 * [PyPI Page](https://pypi.org/project/numpy-ai-kit/)
 
-*Numpy AI Wiki v0.1.3*
+*Numpy AI Wiki v0.1.3 WIP*
