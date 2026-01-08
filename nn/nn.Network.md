@@ -28,7 +28,7 @@ The loss function to be used for training. Initialised as None until the model i
 List of metrics to be evaluated by the model during training and testing. Initialised as an empty list until the model is compiled.
 
 > **input_shape** : *tuple[int, ...]* \
-The shape of the input data the network expects.
+The shape of the input data the network expects. Only valid after the network has been built.
 
 > **output_shape** : *tuple[int, ...]* \
 The shape of the output data produced by the network. Only valid after the network has been built.
