@@ -1,3 +1,5 @@
+[⬅️ Back to Neural Network](nn)
+
 # Network Class
 
 ```py
