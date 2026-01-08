@@ -218,11 +218,33 @@ The resulting categorical cross-entropy.
 numpyai.nn.backend.l1(factor, x)
 ```
 
-Calculates the L1 regularisation penalty of a given input.
+Calculates the L1 regularisation penalty, `loss = factor * reduce_sum(abs(x))`.
+
+#### Parameters
+> **factor** : *float* \
+The L1 regularisation factor.
+
+> **x** : *NDArray* \
+Input array.
+
+#### Returns
+> **float** \
+The resulting L1 regularisation penalty.
 
 ### `l2` method
 ```py
 numpyai.nn.backend.l2(factor, x)
 ```
 
-Calculates the L2 regularisation penalty of a given input.
+Calculates the L2 regularisation penalty, `loss = factor * reduce_sum(square(x))`.
+
+#### Parameters
+> **factor** : *float* \
+The L2 regularisation factor.
+
+> **x** : *NDArray* \
+Input array.
+
+#### Returns
+> **float** \
+The resulting L2 regularisation penalty.

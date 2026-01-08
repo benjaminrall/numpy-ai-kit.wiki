@@ -94,6 +94,7 @@ Neural networks are the foundational models of deep learning, represented as a s
 * [Nadam](nn.optimisers#nadam)
 
 ## [Regularisers](nn.regularisers)
+* [Regulariser Base Class](nn.regularisers#regulariser-base-class)
 * [L1](nn.regularisers#l1)
 * [L2](nn.regularisers#l2)
 * [L1L2](nn.regularisers#l1l2)
