@@ -56,7 +56,7 @@ Applies the activation function to each element of `x`.
 
 #### Parameters
 > **x** : *NDArray* \
-Input tensor.
+Input array.
 
 #### Returns
 > **NDArray** \
