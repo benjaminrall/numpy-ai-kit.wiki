@@ -67,6 +67,8 @@ Neural networks are the foundational models of deep learning, represented as a s
 * [Dropout](nn.layers#dropout)
 
 ## [Losses](nn.losses)
+* [Loss Base Class](nn.losses#loss-base-class)
+* [MeanAbsoluteError](nn.losses#meanabsoluteerror)
 * [MeanSquaredError](nn.losses#meansquarederror)
 * [BinaryCrossentropy](nn.losses#binarycrossentropy)
 * [CategoricalCrossentropy](nn.losses#categoricalcrossentropy)

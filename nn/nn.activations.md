@@ -34,10 +34,11 @@ network = npai.nn.Network([Dense(32, activation='sigmoid')])
 
 All activation function instances are callable, taking an array as an input and returning the result of applying the function to each element in it.
 
+
 ## Activation Base Class
 
 ```py
-numpyai.activations.Activation()
+numpyai.nn.activations.Activation()
 ```
 
 Abstract base class from which all neural network activation functions inherit.
@@ -67,7 +68,7 @@ Output activations array.
 Activation.derivative(x)
 ```
 
-Applies the derivative of the activation function to each element of `x`.
+Calculates the derivatives of the activation function with respect to each of element of `x`.
 
 #### Parameters
 > **x** : *NDArray* \
@@ -75,7 +76,8 @@ Input array.
 
 #### Returns
 > **NDArray** \
-Output derivatives array.
+Array containing the derivatives of the activation function with respect to each element of `x`.
+
 
 ## Linear
 ```py
@@ -91,6 +93,7 @@ Linear (pass-through) activation function, `linear(x) = x`.
 >>> linear(x)
 array([0, 1, 2, 3, 4])
 ```
+
 
 ## Sigmoid
 ```py
@@ -109,6 +112,7 @@ For small values `sigmoid` returns a value close to 0 and for large values it re
 array([0.00669285, 0.26894142, 0.5, 0.73105858, 0.99330715])
 ```
 
+
 ## Tanh
 ```py
 numpyai.nn.activations.Tanh()
@@ -124,6 +128,7 @@ Hyperbolic tangent activation function, `tanh(x)`.
 array([-0.9999092, -0.76159416,  0.,  0.76159416,  0.9999092])
 ```
 
+
 ## ReLU
 ```py
 numpyai.nn.activations.ReLU()
@@ -138,6 +143,7 @@ Rectified linear unit activation function, `relu(x) = max(x, 0)`.
 >>> relu(x)
 array([0, 0, 0, 1, 5])
 ```
+
 
 ## Leaky ReLU
 ```py
@@ -159,6 +165,7 @@ Defaults to 0.3.
 >>> leaky_relu(x)
 array([-0.5, -0.1, 0, 1, 5])
 ```
+
 
 ## Softmax
 ```py

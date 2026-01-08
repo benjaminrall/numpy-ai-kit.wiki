@@ -1,88 +1,228 @@
-# Neural Network Backend
+[⬅️ Back to Neural Networks](nn)
 
-Neural networks backend API that consists of activation, loss, and regularisation functions used by the `pyai.nn` classes.
+# Neural Networks Backend
+
+```py
+numpyai.nn.backend
+```
+
+Neural networks backend API that consists of base activation, loss, and regularisation functions used in their respective `numpyai.nn` classes.
+
 
 ## Activations
 
 ### `sigmoid` method
 ```py
-pyai.nn.backend.sigmoid(x)
+numpyai.nn.backend.sigmoid(x)
 ```
 
-Applies the sigmoid activation function to the input array.
+Sigmoid activation function, `sigmoid(x) = 1 / (1 + exp(-x))`.
+
+For small values `sigmoid` returns a value close to 0 and for large values it returns a value close to 1.
+
+#### Parameters
+> **x** : *NDArray* \
+Input array.
+
+#### Returns
+> **NDArray** \
+Output array.
+
 
 ### `stable_sigmoid` method
 ```py
-pyai.nn.backend.stable_sigmoid(x)
+numpyai.nn.backend.stable_sigmoid(x)
 ```
 
-Applies a numerically stable sigmoid activation function to the input array.
+Numerically stable sigmoid activation function.
 
-This method avoids overflow by calculating exponentials for negative and positive values separately.
+This method avoids overflow by calculating exponentials 
+for negative and positive values separately.
 
-### `tanh` method
-```py
-pyai.nn.backend.tanh(x)
-```
+#### Parameters
+> **x** : *NDArray* \
+Input array.
 
-Applies the hyperbolic tangent activation function to the input array.
+#### Returns
+> **NDArray** \
+Output array.
 
 ### `relu` method
 ```py
-pyai.nn.backend.relu(x)
+numpyai.nn.backend.relu(x)
 ```
 
-Applies the rectified linear unit activation function to the input array.
+Rectified linear unit activation function, `relu(x) = max(x, 0)`.
+
+#### Parameters
+> **x** : *NDArray* \
+Input array.
+
+#### Returns
+> **NDArray** \
+Output array.
+
+### `leaky_relu` method
+```py
+numpyai.nn.backend.leaky_relu(x, alpha=0.3)
+```
+
+Leaky rectified linear unit activation function, `leaky_relu(x) = max(x, alpha * x)`.
+
+#### Parameters
+> **x** : *NDArray* \
+Input array.
+
+> **alpha** : *float, optional* \
+A float that controls the slope for values lower than 0.
+Defaults to 0.3.
+
+#### Returns
+> **NDArray** \
+Output array.
 
 ### `softmax` method
 ```py
-pyai.nn.backend.softmax(x)
+numpyai.nn.backend.softmax(x)
 ```
 
-Applies the softmax activation function to the input array.
+Softmax activation function.
+
+Converts vectors of values to probability distributions.
+The elements of the output vector are in the range [0, 1] and sum to 1. 
+
+Each vector in the input is handled independently. The softmax of each vector x is computed as `softmax(x) = exp(x) / reduce_sum(exp(x))`.
+
+#### Parameters
+> **x** : *NDArray* \
+Input array.
+
+#### Returns
+> **NDArray** \
+Output array.
+
 
 ## Losses
 
 ### `normalise_output` method
 ```py
-pyai.nn.backend.normalise_output(output, from_logits)
+numpyai.nn.backend.normalise_output(output, from_logits)
 ```
 
-Normalises a given output array to be used in a loss function.
+Normalises a given output array to be used in loss functions.
+
+Equivalent to softmax when `from_logits` is set to True.
+
+#### Parameters
+> **output** : *NDArray* \
+Output array to be normalised.
+
+> **from_logits** : *bool* \
+Whether the predicted outputs are represented as 
+logits or as probabilities.
+
+#### Returns
+> **NDArray** \
+Resulting normalised array.
+
+### `mean_absolute_error` method
+```py
+numpyai.nn.backend.mean_absolute_error(output, target)
+```
+
+Computes the mean of the absolute difference between outputs and targets,
+`loss = mean(abs(output - target))`.
+
+#### Parameters
+> **output** : *NDArray* \
+The network's actual outputs.
+
+> **target** : *NDArray* \
+The target outputs of the network.
+
+#### Returns
+> **float** \
+The resulting mean absolute error.
 
 ### `mean_squared_error` method
 ```py
-pyai.nn.backend.mean_squared_error(output, target)
+numpyai.nn.backend.mean_squared_error(output, target)
 ```
 
-Calculates the mean squared error loss between an output and target.
+Computes the mean of the squares of errors between outputs and targets,
+`loss = mean(square(output - target))`.
+
+#### Parameters
+> **output** : *NDArray* \
+The network's actual outputs.
+
+> **target** : *NDArray* \
+The target outputs of the network.
+
+#### Returns
+> **float** \
+The resulting mean squared error.
 
 ### `binary_crossentropy` method
 ```py
-pyai.nn.backend.binary_crossentropy(output, target, from_logits=False)
+numpyai.nn.backend.binary_crossentropy(output, target, from_logits=False)
 ```
 
-Calculates the binary cross-entropy loss between an output and target.
+Computes the binary cross-entropy loss between the outputs and targets.
+
+This cross-entropy loss is used for binary classification applications where the target outputs are either 0 or 1.
+
+#### Parameters
+> **output** : *NDArray* \
+The network's actual outputs.
+
+> **target** : *NDArray* \
+The target outputs of the network.
+
+> **from_logits** : *bool, optional* \
+Whether the predicted outputs are represented as 
+logits or as probabilities.
+
+#### Returns
+> **float** \
+The resulting binary cross-entropy.
 
 ### `categorical_crossentropy` method
 ```py
-pyai.nn.backend.categorical_crossentropy(output, target, from_logits=False)
+numpyai.nn.backend.categorical_crossentropy(output, target, from_logits=False)
 ```
 
-Calculates the categorical cross-entropy loss between an output and target.
+Computes the categorical cross-entropy loss between the outputs and targets.
+
+This cross-entropy loss is used when there are two or more output classes where target outputs are provided in a one-hot representation.
+
+#### Parameters
+> **output** : *NDArray* \
+The network's actual outputs.
+
+> **target** : *NDArray* \
+The target outputs of the network.
+
+> **from_logits** : *bool, optional* \
+Whether the predicted outputs are represented as 
+logits or as probabilities.
+
+#### Returns
+> **float** \
+The resulting categorical cross-entropy.
 
 ## Regularisers
 
 ### `l1` method
 ```py
-pyai.nn.backend.l1(factor, x)
+numpyai.nn.backend.l1(factor, x)
 ```
 
 Calculates the L1 regularisation penalty of a given input.
 
 ### `l2` method
 ```py
-pyai.nn.backend.l2(factor, x)
+numpyai.nn.backend.l2(factor, x)
 ```
 
 Calculates the L2 regularisation penalty of a given input.
