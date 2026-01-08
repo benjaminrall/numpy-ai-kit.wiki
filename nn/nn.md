@@ -44,6 +44,7 @@ Neural networks are the foundational models of deep learning, represented as a s
 * [Regularisers](nn.backend#regularisers)
 
 ## [Datasets](nn.datasets)
+* [Dataset Base Class](nn.datasets#dataset-base-class)
 * [MNIST](nn.datasets#mnist)
 
 ## [Initialisers](nn.initialisers)

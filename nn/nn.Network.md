@@ -163,13 +163,13 @@ Configures the network for training.
 
 ### Parameters
 > **optimiser** : *str | Optimiser, optional* \
-Name of an optimiser or an optimiser instance, by default 'rmsprop'.
+String identifier of an optimiser or an optimiser instance, by default 'rmsprop'.
 
 > **loss** : *str | Loss, optional* \
-Name of a loss function or a loss function instance, by default 'categorical_crossentropy'.
+String identifier of a loss function or a loss function instance, by default 'categorical_crossentropy'.
 
 > **metrics** : *list[str | Metric | Callable], optional* \
-List of metric names, metric instances, or arbitrary metric functions to be used when evaluating the network, by default an empty list. Metric functions should be of the form: `(output: NDArray, target: NDArray) -> float`.
+List of metric string identifiers, metric instances, or arbitrary metric functions to be used when evaluating the network, by default an empty list. Metric functions should be of the form: `(output: NDArray, target: NDArray) -> float`.
 
 ## `call` method
 ```py
@@ -251,7 +251,7 @@ Whether to evaluate the network verbosely (with a progress bar), by default True
 
 ### Returns
 > **dict[str, float]**\
-A dictionary mapping metric names to their evaluated values.
+A dictionary mapping metric string identifiers to their evaluated values.
 
 ### Raises
 > **RuntimeError** \
