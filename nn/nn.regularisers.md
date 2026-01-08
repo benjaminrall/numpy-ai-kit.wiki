@@ -24,7 +24,8 @@ Regularisers can also be passed as parameters using their string identifiers:
 layer = Dense(units=32, weight_regulariser='l1l2')
 ```
 
-All regulariser instances are callable, taking an array of weights as an input and returning the regularisation penalty for that array as a float.
+All regulariser instances are callable, taking an array as a parameter and returning the regularisation penalty for that array as a float.
+
 
 ## Regulariser Base Class
 

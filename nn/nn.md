@@ -47,15 +47,16 @@ Neural networks are the foundational models of deep learning, represented as a s
 * [MNIST](nn.datasets#mnist)
 
 ## [Initialisers](nn.initialisers)
+* [Initialiser Base Class](nn.initialisers#initialiser-base-class)
 * [Zeros](nn.initialisers#zeros)
 * [Ones](nn.initialisers#ones)
 * [Constant](nn.initialisers#constant)
-* [RandomUniform](nn.initialisers#randomuniform)
-* [RandomNormal](nn.initialisers#randomnormal)
 * [GlorotUniform](nn.initialisers#glorotuniform)
 * [GlorotNormal](nn.initialisers#glorotnormal)
 * [HeUniform](nn.initialisers#heuniform)
 * [HeNormal](nn.initialisers#henormal)
+* [RandomUniform](nn.initialisers#randomuniform)
+* [RandomNormal](nn.initialisers#randomnormal)
 
 ## [Layers](nn.layers)
 * [Activation](nn.layers#activation)
