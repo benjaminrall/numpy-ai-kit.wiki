@@ -8,25 +8,13 @@ numpyai.nn.activations
 
 Activation functions are non-linear transformations applied to the output of a layer. They allow neural networks to learn more complex patterns by introducing non-linearity into the model - without them, a neural network would behave like a single linear transformation, regardless of how many layers it has.
 
-In Numpy AI, functions can either be used through an `Activation` layer, or through the `activation` argument supported by certain layers such as `Dense` and `Conv2D`.
-
-For example, a network with both a `Dense` and `Activation` layer like this:
-
-```py
-import numpyai as npai
-from numpyai.nn.layers import Dense, Activation
-from numpyai.nn.activations import Sigmoid
-
-network = npai.nn.Network([Dense(32), Activation(Sigmoid())])
-```
-
-is equivalent to this:
+Activation function instances can be passed to certain layers, such as `Dense` and `Conv2D`, as arguments:
 
 ```py
 network = npai.nn.Network([Dense(32, activation=Sigmoid())])
 ```
 
-Activation functions can also be passed as parameters using their string identifiers:
+They can also be passed as parameters using their string identifiers:
 
 ```py
 network = npai.nn.Network([Dense(32, activation='sigmoid')])

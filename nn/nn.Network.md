@@ -178,15 +178,16 @@ Network.call(inputs, **kwargs)
 
 Calls the network on a given set of inputs.
 
-Optionally, additional keyword arguments can be passed to the `call` method of all layers in the network. For example, the `training` argument (boolean) is used to allow different behaviour during training and inference in dropout layers.
-
 ### Parameters
 > **inputs** : *NDArray* \
-Input data with shape (n_batches, *input_shape).
+Input data with shape `(n_batches, *input_shape)`.
+
+> **\*\*kwargs** : *dict, optional* \
+Additional keyword arguments to be passed to the `call` method of all layers in the network. For example, the `training` argument (boolean) is used to allow different behaviour during training and inference in dropout layers.
 
 ### Returns
 > **NDArray** \
-Outputs of the network with shape (n_batches, *output_shape).
+Outputs of the network with shape `(n_batches, *output_shape)`.
 
 ## `fit` method
 ```py
@@ -206,10 +207,10 @@ Trains the network for a fixed number of epochs.
 
 ### Parameters
 > **x** : *NDArray* \
-Input data with shape (n_batches, *input_shape).
+Input data with shape `(n_batches, *input_shape)`.
 
 > **y** : *NDArray* \
-Target output data with shape (n_batches, *output_shape).
+Target output data with shape `(n_batches, *output_shape)`.
 
 > **batch_size** : *int, optional* \
 Number of samples used per gradient update, by default 32.
@@ -238,10 +239,10 @@ Evaluates the performance of the network using its loss and metrics.
 
 ### Parameters
 > **x** : *NDArray* \
-Input data with shape (n_batches, *input_shape).
+Input data with shape `(n_batches, *input_shape)`.
 
 > **y** : *NDArray* \
-Target output data with shape (n_batches, *output_shape).
+Target output data with shape `(n_batches, *output_shape)`.
 
 > **batch_size** : *int, optional* \
 Number of samples used per computation batch, by default 32.
@@ -268,7 +269,7 @@ This method is designed for batched processing of large inputs. For small number
 
 ### Parameters
 > **x** : *NDArray* \
-Input data with shape (n_batches, *input_shape).
+Input data with shape `(n_batches, *input_shape)`.
 
 > **batch_size** : *int, optional* \
 Number of samples used per computation batch, by default 32.
@@ -278,7 +279,7 @@ Whether to predict verbosely (with a progress bar), by default True.
 
 ### Returns
 > **NDArray**\
-Outputs of the network with shape (n_batches, *output_shape).
+Outputs of the network with shape `(n_batches, *output_shape)`.
 
 ## `penalty` method
 ```py

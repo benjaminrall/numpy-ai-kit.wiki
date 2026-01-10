@@ -42,6 +42,7 @@ numpyai.nn.initialisers.Initialiser()
 ```
 
 Abstract base class from which all neural network initialisers inherit.
+
 ### Attributes
 
 > **identifier** : *str* \
