@@ -77,14 +77,15 @@ Neural networks are the foundational models of deep learning, represented as a s
 * [CategoricalCrossentropy](nn.losses#categoricalcrossentropy)
 
 ## [Metrics](nn.metrics)
+* [Metric Base Class](nn.metrics#metric-base-class)
 * [Accuracy](nn.metrics#accuracy)
 * [BinaryAccuracy](nn.metrics#binaryaccuracy)
-* [BinaryCrossentropy](nn.metrics#binarycrossentropy)
 * [CategoricalAccuracy](nn.metrics#categoricalaccuracy)
+* [BinaryCrossentropy](nn.metrics#binarycrossentropy)
 * [CategoricalCrossentropy](nn.metrics#categoricalcrossentropy)
-* [MeanAbsoluteError](nn.metrics#meanabsoluteerror)
 * [MeanSquaredError](nn.metrics#meansquarederror)
 * [RootMeanSquaredError](nn.metrics#rootmeansquarederror)
+* [MeanAbsoluteError](nn.metrics#meanabsoluteerror)
 
 ## [Optimisers](nn.optimisers)
 * [SGD](nn.optimisers#sgd)
