@@ -60,7 +60,8 @@ Neural networks are the foundational models of deep learning, represented as a s
 * [RandomNormal](nn.initialisers#randomnormal)
 
 ## [Layers](nn.layers)
-* [Activation](nn.layers#activation)
+* [Layer Base Class](nn.layers#layer-base-class)
+* [Trainable Layer Base Class](nn.layers#trainable-layer-base-class)
 * [Dense](nn.layers#dense)
 * [Conv2D](nn.layers#conv2d)
 * [MaxPooling2D](nn.layers#maxpooling2d)
