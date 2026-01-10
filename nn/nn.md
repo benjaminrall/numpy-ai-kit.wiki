@@ -88,10 +88,11 @@ Neural networks are the foundational models of deep learning, represented as a s
 * [MeanAbsoluteError](nn.metrics#meanabsoluteerror)
 
 ## [Optimisers](nn.optimisers)
+* [Optimiser Base Class](nn.optimisers#optimiser-base-class)
 * [SGD](nn.optimisers#sgd)
 * [RMSprop](nn.optimisers#rmsprop)
-* [Adadelta](nn.optimisers#adadelta)
 * [Adagrad](nn.optimisers#adagrad)
+* [Adadelta](nn.optimisers#adadelta)
 * [Adamax](nn.optimisers#adamax)
 * [Adam](nn.optimisers#adam)
 * [AdamW](nn.optimisers#adamw)

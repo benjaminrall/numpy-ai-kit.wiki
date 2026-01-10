@@ -1,32 +1,71 @@
+[⬅️ Back to Neural Networks](nn)
+
 # Optimisers
 
-Optimisers are used to optimise the application of gradients to layer variables during the training process of a network. They are passed as a parameter to the `compile` method of the `Network` class to determine how the network is trained.
-
 ```py
-network.compile(optimiser=pyai.nn.optimisers.Adam())
+numpyai.nn.optimisers
 ```
 
-All built-in optimisers can also be passed using their string identifiers:
+Optimisers implement algorithms responsible for updating a network's trainable variables (such as weights and biases) based on the gradients calculated during backpropagation. They define the 'step' taken in the parameter space to minimise the loss function, attempting to converge to an effective solution as efficiently as possible.
+
+Optimiser instances can be passed to the `compile` method of the `Network` class to set how the network is trained:
+
+```py
+network.compile(optimiser=npai.nn.optimisers.Adam())
+```
+
+They can also be passed using their string identifiers:
 
 ```py
 network.compile(optimiser='adam')
 ```
 
-An optimiser instance is callable, taking a Layer instance and a list of Numpy arrays as parameters. The Layer instance is used to store a cache of that specific layer's previous gradients for use with certain optimisation algorithms, and each Numpy array in the list contains the gradients that correspond to a specific variable in the layer, in the same order in which they're listed in the `variables` attribute. It returns a list of Numpy containing the optimised gradients.
+All optimiser instances are callable, taking a TrainableLayer instance and a list of arrays as parameters. The TrainableLayer instance is used to store caches of that specific layer's previous gradients for use with certain optimisation algorithms, and each array in the list contains the gradients that correspond to some variable in the layer, in the same order in which they're returned by the `get_variables` method. It returns a list of arrays containing the optimised gradients to be applied to the variables.
+
+## Optimiser Base Class
+
+```py
+numpyai.nn.optimisers.Optimiser()
+```
+Abstract base class from which all neural network optimisers inherit.
+
+### Attributes
+
+> **identifier** : *str* \
+The optimiser's string identifier.
+
+### `call` method
+```py
+Optimiser.call(layer, gradients)
+```
+
+Optimises the given gradients to be applied to the given layer.
+
+#### Parameters
+> **layer** : *TrainableLayer* \
+The layer instance that the gradients will be applied to.
+
+> **gradients** : *list[NDArray]* \
+An array containing the gradients for each variable of the given layer.
+
+#### Returns
+> **list[NDArray]** \
+The optimised gradients.
+
 
 ## SGD
 ```py
-pyai.nn.optimisers.SGD(eta=0.01, momentum=0.0, nesterov=False)
+numpyai.nn.optimisers.SGD(eta=0.01, momentum=0.0, nesterov=False)
 ```
 
-Stochastic Gradient Descent (with momentum) optimiser.
+Optimiser that implements the stochastic gradient descent algorithm with momentum.
 
 Update rule for parameter `w` with gradient `g` when `momentum` is 0:
 ```py
 w = w - eta * g
 ```
 
-Update rule when `momentum` is larger than:
+Update rule when `momentum` is larger than 0:
 ```py
 velocity = momentum * velocity - eta * g
 w = w + velocity
@@ -38,27 +77,52 @@ velocity = momentum * velocity - eta * g
 w = w + momentum * velocity - eta * g
 ```
 
-### Arguments
-- **eta**: Float. The learning rate.
-- **momentum**: Float hyperparameter >= 0 that accelerates gradient descent in the relevant direction and dampens oscillations.
-- **nesterov**: Boolean. Whether to apply Nesterov momentum.
+### Parameters
+> **eta** : *float, optional* \
+The learning rate.
+
+> **momentum** : *float, optional* \
+ Hyperparameter that accelerates gradient descent in the relevant direction and dampens oscillations. Defaults to 0.
+
+> **nesterov** : *bool, optional* \
+Whether to apply Nesterov momentum. Defaults to False.
 
 ## RMSprop
 ```py
-pyai.nn.optimisers.RMSprop(eta=0.001, rho=0.9)
+numpyai.nn.optimisers.RMSprop(eta=0.001, rho=0.9)
 ```
 
 Optimiser that implements the RMSprop algorithm.
 
-RMSprop maintains a moving (discounted) average of the square of gradients, and divides the gradient by the root of this average. This implementation of RMSprop uses plain momentum and not Nesterov momentum.
+RMSprop maintains a moving (discounted) average of the squares of gradients, and divides the gradient by the root of this average. This implementation of RMSprop uses plain momentum and not Nesterov momentum.
 
-### Arguments
-- **eta**: Float. The initial value of the learning rate.
-- **rho**: Float. Discounting factor for old gradients.
+### Parameters
+> **eta** : *float, optional* \
+The initial value of the learning rate.
+
+> **rho** : *float, optional* \
+Discounting factor for old gradients.
+
+## Adagrad
+```py
+numpyai.nn.optimisers.Adagrad(eta=0.01, initial_accumulator_value=0.1)
+```
+
+Optimiser that implements the Adagrad algorithm.
+
+Adagrad is an optimiser with parameter-specific learning rates, which are adapted relative to how frequently a parameter gets updated during training. The more updates a parameter receives, the smaller the updates.
+
+### Parameters
+> **eta** : *float, optional* \
+The initial value of the learning rate.
+
+> **initial_accumulator_value** : *float, optional* \
+Starting value for the accumulators (per-parameter momentum values). Must be non-negative.
+
 
 ## Adadelta
 ```py
-pyai.nn.optimisers.Adadelta(eta=1.0, rho=0.95)
+numpyai.nn.optimisers.Adadelta(eta=1.0, rho=0.95)
 ```
 
 Optimiser that implements the Adadelta algorithm.
@@ -69,26 +133,17 @@ Adadelta optimisation is a stochastic gradient descent method that is based on a
 
 Adadelta is a more robust extension of Adagrad that adapts learning rates based on a moving windows of gradient updates, instead of accumulating all past gradients. This way, Adadelta continues learning even when many updates have been done.
 
-### Arguments
-- **eta**: Float. The initial value for the learning rate.
-- **rho**: Float. The decay rate.
+### Parameters
+> **eta** : *float, optional* \
+The initial value of the learning rate.
 
-## Adagrad
-```py
-pyai.nn.optimisers.Adagrad(eta=0.01, initial_accumulator_value=0.1)
-```
+> **rho** : *float, optional* \
+The decay rate.
 
-Optimiser that implements the Adagrad algorithm.
-
-Adagrad is an optimiser with parameter-specific learning rates, which are adapted relative to how frequently a parameter gets updated during training. The more updates a parameter receives, the smaller the updates.
-
-### Arguments
-- **eta**: Float. The initial value for the learning rate.
-- **initial_accumulator_value**: Float. Starting value for the accumulators (per-parameter momentum values). Must be non-negative.
 
 ## Adamax
 ```py
-pyai.nn.optimisers.Adamax(eta=0.001, beta_1=0.9, beta_2=0.999)
+numpyai.nn.optimisers.Adamax(eta=0.001, beta_1=0.9, beta_2=0.999)
 ```
 
 Optimiser that implements the Adamax algorithm.
@@ -111,29 +166,43 @@ current_eta = eta / (1 - beta_1 ** t)
 w = w - current_eta * m / (u + epsilon)
 ```
 
-### Arguments
-- **eta**: Float. The learning rate.
-- **beta_1**: Float. The exponential decay rate for the 1st moment estimates.
-- **beta_2**: Float. The exponential decay rate for the exponentially weighted infinity norm.
+### Parameters
+> **eta** : *float, optional* \
+The learning rate.
+
+> **beta_1** : *float, optional* \
+The exponential decay rate for the 1st moment estimates.
+
+> **beta_2** : *float, optional* \
+The exponential decay rate for the exponentially weighted infinity norm.
+
 
 ## Adam
 ```py
-pyai.nn.optimisers.Adam(eta=0.001, beta_1=0.9, beta_2=0.999, bias_correction=True)
+numpyai.nn.optimisers.Adam(eta=0.001, beta_1=0.9, beta_2=0.999, bias_correction=True)
 ```
 
 Optimiser that implements the Adam algorithm.
 
 Adam optimisation is a stochastic gradient descent method that is based on adaptive estimation of first-order and second-order moments. It is computationally efficient, has little memory requirement, invariant to diagonal rescaling of gradients, and is well suited for problems that are large in terms of data/parameters.
 
-### Arguments
-- **eta**: Float. The learning rate.
-- **beta_1**: Float. The exponential decay rate for the 1st moment estimates.
-- **beta_2**: Float. The exponential decay rate for the 2nd moment estimates.
-- **bias_correction**: Boolean. Whether to use bias correction for the 1st and 2nd moment estimates.
+### Parameters
+> **eta** : *float, optional* \
+The learning rate.
+
+> **beta_1** : *float, optional* \
+The exponential decay rate for the 1st moment estimates.
+
+> **beta_2** : *float, optional* \
+The exponential decay rate for the 2nd moment estimates.
+
+> **bias_correction** : *bool, optional* \
+Whether to use bias correction for the 1st and 2nd moment estimates.
+
 
 ## AdamW
 ```py
-pyai.nn.optimisers.AdamW(
+numpyai.nn.optimisers.AdamW(
     eta=0.001, weight_decay=0.004, beta_1=0.9, beta_2=0.999, bias_correction=True
 )
 ```
@@ -142,24 +211,41 @@ Optimiser that implements the AdamW algorithm.
 
 AdamW optimisation is a stochastic gradient descent method that is based on adaptive estimation of first-order and second-order moments with an added method to decay weights.
 
-### Arguments
-- **eta**: Float. The learning rate.
-- **weight_decay**: Float. The weight decay rate.
-- **beta_1**: Float. The exponential decay rate for the 1st moment estimates.
-- **beta_2**: Float. The exponential decay rate for the 2nd moment estimates.
-- **bias_correction**: Boolean. Whether to use bias correction for the 1st and 2nd moment estimates.
+### Parameters
+> **eta** : *float, optional* \
+The learning rate.
+
+> **weight_decay** : *float, optional* \
+The weight decay rate.
+
+> **beta_1** : *float, optional* \
+The exponential decay rate for the 1st moment estimates.
+
+> **beta_2** : *float, optional* \
+The exponential decay rate for the 2nd moment estimates.
+
+> **bias_correction** : *bool, optional* \
+Whether to use bias correction for the 1st and 2nd moment estimates.
+
 
 ## Nadam
 ```py
-pyai.nn.optimisers.Nadam(eta=0.001, beta_1=0.9, beta_2=0.999, bias_correction=True)
+numpyai.nn.optimisers.Nadam(eta=0.001, beta_1=0.9, beta_2=0.999, bias_correction=True)
 ```
 
 Optimiser that implements the Nadam algorithm.
 
 An adaptation of the Adam algorithm that uses Nesterov momentum.
 
-### Arguments
-- **eta**: Float. The learning rate.
-- **beta_1**: Float. The exponential decay rate for the 1st moment estimates.
-- **beta_2**: Float. The exponential decay rate for the 2nd moment estimates.
-- **bias_correction**: Boolean. Whether to use bias correction for the 1st and 2nd moment estimates.
+### Parameters
+> **eta** : *float, optional* \
+The learning rate.
+
+> **beta_1** : *float, optional* \
+The exponential decay rate for the 1st moment estimates.
+
+> **beta_2** : *float, optional* \
+The exponential decay rate for the 2nd moment estimates.
+
+> **bias_correction** : *bool, optional* \
+Whether to use bias correction for the 1st and 2nd moment estimates.
